@@ -61,16 +61,36 @@
     .ev-cta:hover { transform: none; }
   }
   @media (max-width: 480px) { .ct-row { flex-direction: column; } .ct-row > span { min-width: 0 !important; } }
+  /* Startups: Parallax-Collage + Foto-Band */
+  .pc { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 20px); margin-top: clamp(48px, 8vw, 88px); align-items: start; }
+  .pc-col { display: flex; flex-direction: column; gap: clamp(12px, 2vw, 20px); }
+  .pc-col-2 { margin-top: clamp(40px, 8vw, 110px); }
+  .pc-col-3 { margin-top: clamp(10px, 3vw, 40px); }
+  .pc img { width: 100%; object-fit: cover; display: block; border-radius: 6px; border: 1px solid #262626; background: #1a0024; }
+  .strip { display: flex; flex-direction: column; gap: clamp(12px, 2vw, 18px); }
+  .strip-row { display: flex; gap: clamp(12px, 2vw, 18px); width: max-content; padding-left: clamp(20px, 5vw, 32px); }
+  .strip-row img { height: clamp(170px, 24vw, 300px); width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; display: block; background: #1a0024; }
+  @media (max-width: 760px) {
+    .pc { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+    .pc-col { transform: none !important; }
+    .pc-col-2 { margin-top: 48px; }
+    .pc-col-3 { grid-column: 1 / -1; flex-direction: row; margin-top: 0; }
+    .pc-col-3 img { width: calc(50% - 6px); aspect-ratio: 4 / 5 !important; }
+  }
+  /* Hero mit Foto + Parallax */
+  .hero-img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; pointer-events: none; will-change: transform; }
+  .hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.74) 45%, rgba(0,0,0,.38) 100%), linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 40%); }
+  @media (max-width: 760px) { .hero-shade { background: linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.7) 60%, rgba(0,0,0,.55) 100%); } }
+  [data-speed], [data-xdist] { will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { [data-speed], [data-xdist] { transform: none !important; } }
 </style>
 </helmet>
 <div style="background:#fff;overflow-x:hidden">
 
-<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: blur(14px);">
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: {{ navBlur }}; -webkit-backdrop-filter: {{ navBlur }};">
     <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
       <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
-        <span style="font-family: 'League Spartan', sans-serif; font-weight: 900; font-size: clamp(26px, 7vw, 34px); letter-spacing: 0.02em; line-height: 1; color: #D9D9D9;">ECM</span>
-        <span style="width: 2px; height: 34px; background: #5F0082; display: block;"></span>
-        <span style="font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 11px; line-height: 1.25; color: #D8ADF9; letter-spacing: 0.06em;">University<br>of Mainz</span>
+        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
       </a>
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
@@ -95,6 +115,8 @@
   </nav>
 
 <section style="position:relative;overflow:hidden;background:#000;padding:clamp(118px,20vw,180px) 24px clamp(80px,10vw,120px)">
+  <img class="hero-img" data-bg="" src="assets/hero-startups.jpeg" alt="" data-speed="0.25" style="object-position:50% 30%">
+  <div class="hero-shade"></div>
   <div style="position:absolute;top:-320px;left:-220px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(109,20,179,.55) 0%,rgba(72,0,98,.28) 42%,rgba(0,0,0,0) 70%);pointer-events:none"></div>
   <div style="position:relative;max-width:1180px;margin:0 auto">
     <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">FÜR STARTUPS — ENTREPRENEURS CLUB MAINZ E.V.</p>
@@ -118,34 +140,76 @@
       <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 8.4vw, 104px); line-height: 0.95; color: #FFFFFF;">Rocket Pitches 2026</h2>
       <p data-reveal="" style="margin: clamp(22px, 4vw, 32px) 0 0; font-size: clamp(15px, 3.3vw, 19px); font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 62ch; text-wrap: pretty;">Das größte Startup-Event, das es an der JGU bisher gab: Zehn Teams aus Mainz und Rheinland-Pfalz haben im Atrium Maximum vor einer Jury aus Wirtschaft und Wissenschaft und einem vollen Saal gepitcht. Drei Minuten Pitch, zwei Minuten Fragen, vorher ein Pitch-Training mit der Innovationsagentur Rheinland-Pfalz.</p>
 
+      <div class="pc" aria-label="Fotos von den Rocket Pitches 2026">
+        <div class="pc-col" data-speed="0.06">
+          <img src="assets/rp-speaker.jpeg" alt="Pitch vor vollem Saal im Atrium Maximum" loading="lazy" style="aspect-ratio: 3 / 2;">
+          <img src="assets/rp-pokal.jpeg" alt="Pokal für den ersten Platz" loading="lazy" style="aspect-ratio: 4 / 5;">
+        </div>
+        <div class="pc-col pc-col-2" data-speed="-0.08">
+          <img src="assets/rp-pitch-glycles.jpeg" alt="Pitch von glycles" loading="lazy" style="aspect-ratio: 2 / 3;">
+          <img src="assets/rp-broschuere.jpeg" alt="Broschüre der Rocket Pitches mit allen Startups" loading="lazy" style="aspect-ratio: 3 / 2;">
+        </div>
+        <div class="pc-col pc-col-3" data-speed="0.14">
+          <img src="assets/rp-interview.jpeg" alt="Interview für Social Media während des Events" loading="lazy" style="aspect-ratio: 4 / 5;">
+          <img src="assets/hero-formate.jpeg" alt="Fragen der Jury nach dem Pitch" loading="lazy" style="aspect-ratio: 3 / 2;">
+        </div>
+      </div>
+
+      <p data-reveal="" style="margin: clamp(56px, 9vw, 96px) 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Die Gewinner</p>
       <figure data-reveal="" style="margin: clamp(40px, 7vw, 64px) 0 0; border-radius: 6px; overflow: hidden; border: 1px solid #262626; background: #1a0024;">
         <img src="assets/rocket-pitches-2026.jpeg" alt="Gewinnerteams, Jury und ECM-Team bei den Rocket Pitches 2026 im Atrium Maximum der JGU" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;">
       </figure>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; margin-top: 16px;">
-        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; background: linear-gradient(140deg, #480062, #6D14B3);">
+        <div data-reveal="" style="display: flex; flex-direction: column; padding: clamp(24px, 4vw, 32px); border-radius: 6px; background: linear-gradient(140deg, #480062, #6D14B3);">
           <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #E9D6FA;">1. Platz</span>
-          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">Autica</p>
+          <p style="margin: 14px 0 8px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">Autica</p>
           <p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #E9D6FA;">2.000 € Preisgeld, gestiftet von der ISB, plus 3 Monate Coworking im Gutenberg Digital Hub Mainz</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 22px;"><a href="mailto:info@ecm-mainz.de?subject=Kontakt%20zu%20Autica" style="font-size: 13px; font-weight: 500; color: #FFFFFF; border-bottom: 1px solid rgba(255,255,255,0.45); padding-bottom: 1px; overflow-wrap: anywhere;" style-hover="color: #D8ADF9;">Kontakt über den ECM</a></div>
         </div>
-        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
+        <div data-reveal="" style="display: flex; flex-direction: column; padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
           <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #D8ADF9;">2. Platz</span>
-          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">Feeds</p>
-          <p style="margin: 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">1.000 € Preisgeld, gestiftet vom Saentis Family Office</p>
+          <p style="margin: 14px 0 8px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">Feeds</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #D9D9D9;">1.000 € Preisgeld, gestiftet vom Saentis Family Office</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 22px;"><a href="mailto:info@feeds.eu" style="font-size: 13px; font-weight: 500; color: #FFFFFF; border-bottom: 1px solid #5F0082; padding-bottom: 1px; overflow-wrap: anywhere;" style-hover="color: #D8ADF9;">info@feeds.eu</a><a href="https://feeds.eu" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500; color: #FFFFFF; border-bottom: 1px solid #5F0082; padding-bottom: 1px; overflow-wrap: anywhere;" style-hover="color: #D8ADF9;">feeds.eu ↗</a></div>
         </div>
-        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
+        <div data-reveal="" style="display: flex; flex-direction: column; padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
           <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #D8ADF9;">3. Platz</span>
-          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">glycles</p>
-          <p style="margin: 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">500 € Preisgeld, gestiftet vom Saentis Family Office</p>
+          <p style="margin: 14px 0 8px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">glycles</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #D9D9D9;">500 € Preisgeld, gestiftet vom Saentis Family Office</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 22px;"><a href="mailto:kontakt@glycles.de" style="font-size: 13px; font-weight: 500; color: #FFFFFF; border-bottom: 1px solid #5F0082; padding-bottom: 1px; overflow-wrap: anywhere;" style-hover="color: #D8ADF9;">kontakt@glycles.de</a><a href="https://glycles.de" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 500; color: #FFFFFF; border-bottom: 1px solid #5F0082; padding-bottom: 1px; overflow-wrap: anywhere;" style-hover="color: #D8ADF9;">glycles.de ↗</a></div>
         </div>
-        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
+        <div data-reveal="" style="display: flex; flex-direction: column; padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
           <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #D8ADF9;">Publikumspreis</span>
-          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">ZeroSpark</p>
-          <p style="margin: 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">Gewählt vom Publikum im Saal</p>
+          <p style="margin: 14px 0 8px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">ZeroSpark</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #D9D9D9;">500 € Preisgeld, gestiftet von der Landeshauptstadt Mainz, vom Publikum im Saal gewählt</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: auto; padding-top: 22px;"><a href="mailto:info@ecm-mainz.de?subject=Kontakt%20zu%20ZeroSpark" style="font-size: 13px; font-weight: 500; color: #FFFFFF; border-bottom: 1px solid #5F0082; padding-bottom: 1px; overflow-wrap: anywhere;" style-hover="color: #D8ADF9;">Kontakt über den ECM</a></div>
         </div>
       </div>
+      </div>
 
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: clamp(32px, 6vw, 64px); margin-top: clamp(44px, 8vw, 72px);">
+    </div>
+  </section>
+
+  <section aria-label="Das Format" style="position: relative; overflow: hidden; background: #000000; min-height: clamp(480px, 82vh, 780px); display: flex; align-items: center; padding: clamp(80px, 12vw, 130px) clamp(20px, 5vw, 32px);">
+    <img src="assets/rp-timer.jpeg" alt="" data-bg="" data-speed="0.3" style="position: absolute; left: 0; top: -20%; width: 100%; height: 140%; object-fit: cover; opacity: 0.6; pointer-events: none;">
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.7) 50%, rgba(72,0,98,.35) 100%); pointer-events: none;"></div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto; width: 100%;">
+      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Das Format</p>
+      <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 7.6vw, 96px); line-height: 0.95; color: #FFFFFF;">3 Minuten Pitch.<br>2 Minuten Fragen.</h2>
+      <p data-reveal="" style="margin: clamp(22px, 4vw, 32px) 0 0; font-size: clamp(15px, 3.3vw, 19px); font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 58ch; text-wrap: pretty;">Die Jury bewertet Problem und Lösung, Markt und Potenzial, Team und Pitch. Vorher bereiten sich alle Finalisten im Pitch-Training mit der Innovationsagentur Rheinland-Pfalz vor.</p>
+      <div data-reveal="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 42%), 1fr)); gap: clamp(20px, 4vw, 40px); margin-top: clamp(40px, 7vw, 64px); max-width: 960px; padding-top: clamp(24px, 4vw, 36px); border-top: 1px solid rgba(255,255,255,0.2);">
+        <div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 5.4vw, 56px); line-height: 1; color: #FFFFFF; white-space: nowrap;">10</p><p style="margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #D8ADF9;">Finalisten</p></div>
+        <div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 5.4vw, 56px); line-height: 1; color: #FFFFFF; white-space: nowrap;">4</p><p style="margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #D8ADF9;">Jurymitglieder</p></div>
+        <div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 5.4vw, 56px); line-height: 1; color: #FFFFFF; white-space: nowrap;">4.000 €</p><p style="margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #D8ADF9;">Preisgeld</p></div>
+        <div><p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 5.4vw, 56px); line-height: 1; color: #FFFFFF; white-space: nowrap;">3 Mon.</p><p style="margin: 8px 0 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #D8ADF9;">Coworking</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Finalisten und Jury" style="background: #0a0a0a; padding: clamp(70px, 12vw, 120px) clamp(20px, 5vw, 32px);">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: clamp(32px, 6vw, 64px); margin-top: 0;">
         <div data-reveal="" >
           <h3 style="margin: 0 0 18px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 4.4vw, 22px); letter-spacing: 0.03em; color: #FFFFFF;">Die Finalisten</h3>
           <div style="display: flex; flex-wrap: wrap; gap: 10px;">
@@ -172,7 +236,32 @@
         </div>
       </div>
 
-      <p data-reveal="" style="margin: clamp(40px, 7vw, 56px) 0 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 70ch;">Danke an die ISB und das Saentis Family Office für die Preisgelder, an den Gutenberg Digital Hub für das Coworking, an die Innovationsagentur Rheinland-Pfalz für das Pitch-Training und an alle Teams, Gäste und Helfer:innen. Du gründest und willst beim nächsten Mal auf der Bühne stehen? <a href="#vorteile" style="color: #D8ADF9; font-weight: 500; border-bottom: 1px solid #5F0082;">So machst du mit →</a></p>
+      <p data-reveal="" style="margin: clamp(40px, 7vw, 56px) 0 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 70ch;">Danke an die ISB, das Saentis Family Office und die Landeshauptstadt Mainz für die Preisgelder, an den Gutenberg Digital Hub für das Coworking, an die Innovationsagentur Rheinland-Pfalz für das Pitch-Training und an alle Teams, Gäste und Helfer:innen. Du gründest und willst beim nächsten Mal auf der Bühne stehen? <a href="#vorteile" style="color: #D8ADF9; font-weight: 500; border-bottom: 1px solid #5F0082;">So machst du mit →</a></p>
+    </div>
+  </section>
+
+  <section aria-label="Impressionen" style="background: #000000; padding: clamp(70px, 12vw, 120px) 0; overflow: hidden;">
+    <div style="max-width: 1280px; margin: 0 auto clamp(40px, 6vw, 56px); padding: 0 clamp(20px, 5vw, 32px);">
+      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Impressionen</p>
+      <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 7vw, 72px); line-height: 0.97; color: #FFFFFF;">So war der Abend.</h2>
+    </div>
+    <div class="strip">
+      <div class="strip-row" data-xdist="520">
+        <img src="assets/rp-speaker.jpeg" alt="Pitch im Atrium Maximum" loading="lazy">
+        <img src="assets/hero-ueber-uns.jpeg" alt="Netzwerken nach den Pitches" loading="lazy">
+        <img src="assets/rp-pitch-glycles.jpeg" alt="Pitch von glycles" loading="lazy">
+        <img src="assets/rocket-pitches-2026.jpeg" alt="Gewinner, Jury und ECM-Team" loading="lazy">
+        <img src="assets/rp-timer.jpeg" alt="Pitch-Timer auf drei Minuten" loading="lazy">
+        <img src="assets/rp-interview.jpeg" alt="Interview während des Events" loading="lazy">
+      </div>
+      <div class="strip-row" data-xdist="-520">
+        <img src="assets/rp-pokal.jpeg" alt="Pokal für den ersten Platz" loading="lazy">
+        <img src="assets/hero-startups.jpeg" alt="Gespräche beim Get-together" loading="lazy">
+        <img src="assets/hero-formate.jpeg" alt="Fragerunde mit der Jury" loading="lazy">
+        <img src="assets/rp-broschuere.jpeg" alt="Broschüre der Rocket Pitches" loading="lazy">
+        <img src="assets/rp-speaker.jpeg" alt="Volles Atrium Maximum" loading="lazy">
+        <img src="assets/hero-ueber-uns.jpeg" alt="Netzwerken nach den Pitches" loading="lazy">
+      </div>
     </div>
   </section>
 
@@ -248,9 +337,7 @@
   <div style="max-width:1100px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:44px;border-bottom:1px solid #262626">
       <a href="index.html" style="display:flex;align-items:baseline;gap:10px;text-decoration:none">
-        <span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:24px;color:#fff">ECM</span>
-        <span style="color:#5F0082;font-size:20px;line-height:1">|</span>
-        <span style="font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D9D9D9">University of Mainz</span>
+        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
       </a>
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
@@ -285,7 +372,8 @@ class Component extends DCLogic {
 
   renderVals() {
     return {
-      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'transparent',
+      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)',
+      navBlur: this.state.scrolled || this.state.menuOpen ? 'blur(14px)' : 'none',
       navShadow: this.state.scrolled ? '0 1px 0 #1c1c1c, 0 12px 40px rgba(0,0,0,0.6)' : 'none',
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
@@ -301,9 +389,40 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._onScroll, { passive: true });
     this._onScroll();
     this.setupReveal();
+    this.setupParallax();
   }
 
-  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); if (this._onPar) { window.removeEventListener('scroll', this._onPar); window.removeEventListener('resize', this._onPar); } if (this.io) this.io.disconnect(); }
+
+  setupParallax() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ys = Array.from(document.querySelectorAll('[data-speed]'));
+    const xs = Array.from(document.querySelectorAll('[data-xdist]'));
+    if (!ys.length && !xs.length) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      ys.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const c = r.top + r.height / 2 - vh / 2;
+        let t = -c * parseFloat(el.dataset.speed);
+        if (el.hasAttribute('data-bg')) { const lim = (el.offsetHeight - el.parentElement.offsetHeight) / 2; t = Math.max(-lim, Math.min(lim, t)); }
+        el.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
+      });
+      xs.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        const d = parseFloat(el.dataset.xdist);
+        const x = d > 0 ? -p * d : d * (1 - p);
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      });
+    };
+    this._onPar = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', this._onPar, { passive: true });
+    window.addEventListener('resize', this._onPar);
+    update();
+  }
 
   setupReveal() {
     const all = Array.from(document.querySelectorAll('[data-reveal]'));

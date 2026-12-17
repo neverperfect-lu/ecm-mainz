@@ -61,16 +61,20 @@
     .ev-cta:hover { transform: none; }
   }
   @media (max-width: 480px) { .ct-row { flex-direction: column; } .ct-row > span { min-width: 0 !important; } }
+  /* Hero mit Foto + Parallax */
+  .hero-img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; pointer-events: none; will-change: transform; }
+  .hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.74) 45%, rgba(0,0,0,.38) 100%), linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 40%); }
+  @media (max-width: 760px) { .hero-shade { background: linear-gradient(0deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.7) 60%, rgba(0,0,0,.55) 100%); } }
+  [data-speed], [data-xdist] { will-change: transform; }
+  @media (prefers-reduced-motion: reduce) { [data-speed], [data-xdist] { transform: none !important; } }
 </style>
 </helmet>
 <div style="background:#fff;overflow-x:hidden">
 
-<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: blur(14px);">
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: {{ navBlur }}; -webkit-backdrop-filter: {{ navBlur }};">
     <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
       <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
-        <span style="font-family: 'League Spartan', sans-serif; font-weight: 900; font-size: clamp(26px, 7vw, 34px); letter-spacing: 0.02em; line-height: 1; color: #D9D9D9;">ECM</span>
-        <span style="width: 2px; height: 34px; background: #5F0082; display: block;"></span>
-        <span style="font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 11px; line-height: 1.25; color: #D8ADF9; letter-spacing: 0.06em;">University<br>of Mainz</span>
+        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
       </a>
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
@@ -95,6 +99,8 @@
   </nav>
 
 <section style="position:relative;overflow:hidden;background:#000;padding:clamp(118px,20vw,180px) 24px clamp(80px,10vw,120px)">
+  <img class="hero-img" data-bg="" src="assets/hero-formate.jpeg" alt="" data-speed="0.25" style="object-position:50% 35%">
+  <div class="hero-shade"></div>
   <div style="position:absolute;top:-320px;left:-220px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(109,20,179,.55) 0%,rgba(72,0,98,.28) 42%,rgba(0,0,0,0) 70%);pointer-events:none"></div>
   <div style="position:relative;max-width:1180px;margin:0 auto">
     <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">UNSERE FORMATE — WINTERSEMESTER 26/27</p>
@@ -270,9 +276,7 @@
   <div style="max-width:1100px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:44px;border-bottom:1px solid #262626">
       <a href="index.html" style="display:flex;align-items:baseline;gap:10px;text-decoration:none">
-        <span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:24px;color:#fff">ECM</span>
-        <span style="color:#5F0082;font-size:20px;line-height:1">|</span>
-        <span style="font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D9D9D9">University of Mainz</span>
+        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
       </a>
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
@@ -307,7 +311,8 @@ class Component extends DCLogic {
 
   renderVals() {
     return {
-      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'transparent',
+      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)',
+      navBlur: this.state.scrolled || this.state.menuOpen ? 'blur(14px)' : 'none',
       navShadow: this.state.scrolled ? '0 1px 0 #1c1c1c, 0 12px 40px rgba(0,0,0,0.6)' : 'none',
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
@@ -323,9 +328,40 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this._onScroll, { passive: true });
     this._onScroll();
     this.setupReveal();
+    this.setupParallax();
   }
 
-  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); if (this.io) this.io.disconnect(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); if (this._onPar) { window.removeEventListener('scroll', this._onPar); window.removeEventListener('resize', this._onPar); } if (this.io) this.io.disconnect(); }
+
+  setupParallax() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ys = Array.from(document.querySelectorAll('[data-speed]'));
+    const xs = Array.from(document.querySelectorAll('[data-xdist]'));
+    if (!ys.length && !xs.length) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      ys.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const c = r.top + r.height / 2 - vh / 2;
+        let t = -c * parseFloat(el.dataset.speed);
+        if (el.hasAttribute('data-bg')) { const lim = (el.offsetHeight - el.parentElement.offsetHeight) / 2; t = Math.max(-lim, Math.min(lim, t)); }
+        el.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
+      });
+      xs.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        const d = parseFloat(el.dataset.xdist);
+        const x = d > 0 ? -p * d : d * (1 - p);
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+      });
+    };
+    this._onPar = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', this._onPar, { passive: true });
+    window.addEventListener('resize', this._onPar);
+    update();
+  }
 
   setupReveal() {
     const all = Array.from(document.querySelectorAll('[data-reveal]'));
