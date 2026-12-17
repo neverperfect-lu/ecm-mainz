@@ -10,7 +10,7 @@
     var st = document.createElement('style');
     st.textContent = 'html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}';
     document.head.appendChild(st);
-    window.__lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true, anchors: { duration: 1.4 }, autoRaf: true });
+    window.__lenis = new window.Lenis({ lerp: 0.16, wheelMultiplier: 1, smoothWheel: true, anchors: { duration: 1.1 }, autoRaf: true });
   } catch (e) {}
 })();
 
