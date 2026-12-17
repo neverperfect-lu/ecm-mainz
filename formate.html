@@ -41,11 +41,19 @@
   .ev-time { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; color: #000; margin: 14px 0 0; }
   .ev-cta { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: #fff; background: #5F0082; padding: 16px 28px; border-radius: 4px; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
   .ev-cta:hover { background: #6D14B3; color: #fff; transform: translateY(-2px); }
+  .ev-past .ev-day { color: #C4C4C4; }
+  .ev-past .ev-title { color: #6b6b6b; }
+  .ev-past .ev-text { color: #8E8E8E; }
+  .ev-done { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .06em; color: #8E8E8E; border: 1px solid #E4E4E4; border-radius: 999px; padding: 9px 16px; white-space: nowrap; }
+  .ev-link { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; color: #5F0082; border: 1px solid #5F0082; padding: 15px 26px; border-radius: 4px; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .ev-link:hover { background: #5F0082; color: #fff; }
+  .ev-section-label { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #8E8E8E; margin: clamp(64px, 8vw, 100px) 0 0; }
   a:focus-visible, button:focus-visible { outline: 2px solid #D8ADF9; outline-offset: 3px; }
   @media (max-width: 760px) {
     .ev-row { grid-template-columns: 1fr; gap: 16px; align-items: start; }
     .ev-date { flex-direction: row; align-items: baseline; gap: 14px; }
-    .ev-cta { justify-self: stretch; text-align: center; }
+    .ev-cta, .ev-link { justify-self: stretch; text-align: center; }
+    .ev-done { justify-self: start; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -67,7 +75,7 @@
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
         <a href="formate.html" aria-current="page" style="font-size: 14px; font-weight: 500; color: #D8ADF9; letter-spacing: 0.02em;">Unsere Formate</a>
-        <a href="index.html#summer-school" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Summer School</a>
+        <a href="index.html#startups" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Startups</a>
         <a href="index.html#mitglied-werden" style="font-size: 14px; font-weight: 600; color: #FFFFFF; background: #5F0082; padding: 12px 24px; border-radius: 4px; letter-spacing: 0.02em; transition: background 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF;">Mitglied werden</a>
       </div>
       <button data-mobile-only="" onClick="{{ toggleMenu }}" aria-label="Menü" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid #373737; border-radius: 4px; cursor: pointer; flex-direction: column; gap: 5px;">
@@ -80,7 +88,7 @@
       <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px clamp(20px, 5vw, 32px) 24px; background: #000000; border-top: 1px solid #373737;">
         <a href="ueber-uns.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Über uns</a>
         <a href="formate.html" onClick="{{ closeMenu }}" aria-current="page" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #D8ADF9;">Unsere Formate</a>
-        <a href="index.html#summer-school" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Summer School</a>
+        <a href="index.html#startups" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Startups</a>
         <a href="index.html#mitglied-werden" onClick="{{ closeMenu }}" style="margin-top: 8px; padding: 16px 0; text-align: center; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #5F0082; border-radius: 4px;">Mitglied werden</a>
       </div>
     </sc-if>
@@ -93,10 +101,9 @@
     <h1 style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(46px,8.5vw,116px);line-height:.92;letter-spacing:-.02em;color:#fff;margin:0;text-wrap:balance">Das Programm<br>im Winter.</h1>
     <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:20px;line-height:1.65;color:#fff;max-width:660px;margin:32px 0 0;text-wrap:pretty">Networking, ehrliche Gründergeschichten, Workshops und Pitches. Alle Events sind kostenlos und offen für Mitglieder und alle Interessierten. Such dir aus, was dich reizt, und melde dich direkt an.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px">
-      <a href="#november" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">November</a>
-      <a href="#dezember" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Dezember</a>
       <a href="#januar" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Januar</a>
       <a href="#ausblick" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Ausblick</a>
+      <a href="#rueckblick" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Rückblick</a>
     </div>
     <a href="#termine" aria-label="Weiter zu den Terminen" style="display:inline-flex;margin-top:clamp(48px,7vw,86px);animation:ecmBounce 2.2s ease-in-out infinite">
       <svg width="34" height="46" viewBox="0 0 34 46" fill="none" stroke="#D8ADF9" stroke-width="1.6"><path d="M17 2v30"></path><path d="M6 22l11 11 11-11"></path><path d="M6 34l11 11 11-11" stroke="#5F0082"></path></svg>
@@ -110,81 +117,11 @@
     <h2 data-reveal="" style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.02em;color:#000;margin:0 0 20px">Unsere Events.</h2>
     <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.7;color:#373737;max-width:640px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Mit der Anmeldung sicherst du dir deinen Platz. Alle Details zu Ort und Ablauf bekommst du vor dem Event.</p>
 
-    <!-- REDAKTION: Anmeldelinks – jeweils "https://forms.gle/PLATZHALTER-…" durch den echten Google-Forms-Link ersetzen -->
-
-    <!-- ===================== NOVEMBER ===================== -->
-    <div id="november" class="ev-month">
-      <h3 data-reveal="" class="ev-month-title">November 2026</h3>
-
-      <!-- Event: Startup Speed Dating -->
-      <article data-reveal="" class="ev-row">
-        <div class="ev-date"><span class="ev-day">05</span><span class="ev-meta">Do · Nov</span></div>
-        <div class="ev-body">
-          <span class="ev-tag">Networking</span>
-          <h4 class="ev-title">Startup Speed Dating</h4>
-          <p class="ev-text">Lerne in kurzen Runden drei bis vier Startups aus der Region kennen – gemeinsam mit unseren Mitgliedern und allen, die neugierig aufs Gründen sind.</p>
-          <p class="ev-time">18:00 Uhr</p>
-        </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-startup-speed-dating" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
-      </article>
-
-      <!-- Event: Failure Night -->
-      <article data-reveal="" class="ev-row">
-        <div class="ev-date"><span class="ev-day">12</span><span class="ev-meta">Do · Nov</span></div>
-        <div class="ev-body">
-          <span class="ev-tag">Talk</span>
-          <h4 class="ev-title">Failure Night</h4>
-          <p class="ev-text">Drei bis vier Startups erzählen offen, was beim Aufbau ihres Unternehmens schiefgelaufen ist – und was sie daraus gelernt haben.</p>
-          <p class="ev-time">18:00 Uhr · 60–90 Minuten</p>
-        </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-failure-night" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
-      </article>
-
-      <!-- Event: Gründungswoche Panel -->
-      <article data-reveal="" class="ev-row">
-        <div class="ev-date"><span class="ev-day ev-day-tba">tba</span><span class="ev-meta">Termin folgt</span></div>
-        <div class="ev-body">
-          <span class="ev-tag">Gründungswoche · Panel</span>
-          <h4 class="ev-title">Paneldiskussion zur Gründungswoche</h4>
-          <p class="ev-text">Vier bis fünf Gründerinnen, Gründer und Partner aus Startup-Szene, Universität und Stadt diskutieren zu ausgewählten Themen. Im Mittelpunkt stehen deine Fragen.</p>
-          <p class="ev-time">Datum und Uhrzeit werden bekanntgegeben</p>
-        </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-gruendungswoche-panel" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
-      </article>
-
-      <!-- Event: Workshop Umgang mit KI -->
-      <article data-reveal="" class="ev-row">
-        <div class="ev-date"><span class="ev-day">23</span><span class="ev-meta">Mo · Nov</span></div>
-        <div class="ev-body">
-          <span class="ev-tag">Workshop</span>
-          <h4 class="ev-title">Umgang mit KI</h4>
-          <p class="ev-text">Wie du KI-Tools sinnvoll in Studium, Projekten und beim Gründen einsetzt – praxisnah und mit Raum für deine eigenen Fragen.</p>
-          <p class="ev-time">16:00 – 18:00 Uhr</p>
-        </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-workshop-ki" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
-      </article>
-    </div>
-
-    <!-- ===================== DEZEMBER ===================== -->
-    <div id="dezember" class="ev-month">
-      <h3 data-reveal="" class="ev-month-title">Dezember 2026</h3>
-
-      <!-- Event: Rocket Pitches -->
-      <article data-reveal="" class="ev-row">
-        <div class="ev-date"><span class="ev-day">03</span><span class="ev-meta">Do · Dez</span></div>
-        <div class="ev-body">
-          <span class="ev-tag">Pitch-Event</span>
-          <h4 class="ev-title">Rocket Pitches</h4>
-          <p class="ev-text">Kurz, schnell, auf den Punkt: Teams stellen ihre Ideen in wenigen Minuten vor Publikum vor. Komm zum Zuschauen, Mitfiebern und Netzwerken.</p>
-          <p class="ev-time">18:00 Uhr</p>
-        </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-rocket-pitches" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
-      </article>
-    </div>
+    <!-- REDAKTION: Anmeldung läuft vorerst per Mail. Sobald die Microsoft-Forms-Links da sind, das mailto:… im href ersetzen und target="_blank" rel="noopener" ergänzen -->
 
     <!-- ===================== JANUAR ===================== -->
     <div id="januar" class="ev-month">
-      <h3 data-reveal="" class="ev-month-title">Januar 2027</h3>
+      <h3 data-reveal="" class="ev-month-title">Januar 2027 · Als Nächstes</h3>
 
       <!-- Event: Workshop PitchPerfect -->
       <article data-reveal="" class="ev-row">
@@ -195,7 +132,7 @@
           <p class="ev-text">Wie pitcht man richtig? Aufbau, Storytelling und Auftreten – du lernst, deine Idee in wenigen Minuten überzeugend rüberzubringen.</p>
           <p class="ev-time">16:00 – 18:00 Uhr</p>
         </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-workshop-pitchperfect" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
+        <a class="ev-cta" href="mailto:info@ecm-mainz.de?subject=Anmeldung%20PitchPerfect%20(11.01.)" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
       </article>
 
       <!-- Event: Workshop B2B Sales + Abschlussevent -->
@@ -207,7 +144,74 @@
           <p class="ev-text">Ein kompakter Workshop dazu, wie Vertrieb an Unternehmen funktioniert. Danach feiern wir gemeinsam den Abschluss des Semesters.</p>
           <p class="ev-time">18:00 Uhr</p>
         </div>
-        <a class="ev-cta" href="https://forms.gle/PLATZHALTER-workshop-b2b-sales" target="_blank" rel="noopener" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
+        <a class="ev-cta" href="mailto:info@ecm-mainz.de?subject=Anmeldung%20B2B%20Sales%20(21.01.)" style-hover="background:#6D14B3;color:#fff">Kostenlos anmelden</a>
+      </article>
+    </div>
+
+    <!-- ===================== RÜCKBLICK (vergangene Events, ohne Anmeldung) ===================== -->
+    <p id="rueckblick" data-reveal="" class="ev-section-label">Rückblick · Bereits stattgefunden</p>
+
+    <div id="dezember" class="ev-month">
+      <h3 data-reveal="" class="ev-month-title">Dezember 2026</h3>
+
+      <!-- Event: Rocket Pitches -->
+      <article data-reveal="" class="ev-row">
+        <div class="ev-date"><span class="ev-day">09</span><span class="ev-meta">Mi · Dez</span></div>
+        <div class="ev-body">
+          <span class="ev-tag">Pitch-Event · Highlight</span>
+          <h4 class="ev-title">Rocket Pitches 2026</h4>
+          <p class="ev-text">Unser bisher größtes Event: Zehn Teams aus Mainz und Rheinland-Pfalz pitchten im Atrium Maximum vor Jury und vollem Saal. Gewonnen hat Autica (2.000 € und 3 Monate Coworking im Gutenberg Digital Hub Mainz), vor Feeds und glycles. Den Publikumspreis holte ZeroSpark.</p>
+          <p class="ev-time">Atrium Maximum (Alte Mensa), JGU</p>
+        </div>
+        <a class="ev-link" href="index.html#rocket-pitches">Zum Rückblick</a>
+      </article>
+    </div>
+
+    <div id="november" class="ev-month">
+      <h3 data-reveal="" class="ev-month-title">November 2026</h3>
+
+      <!-- Event: Startup Speed Dating -->
+      <article data-reveal="" class="ev-row ev-past">
+        <div class="ev-date"><span class="ev-day">05</span><span class="ev-meta">Do · Nov</span></div>
+        <div class="ev-body">
+          <span class="ev-tag">Networking</span>
+          <h4 class="ev-title">Startup Speed Dating</h4>
+          <p class="ev-text">In kurzen Runden drei bis vier Startups aus der Region kennenlernen, gemeinsam mit unseren Mitgliedern und allen, die neugierig aufs Gründen sind.</p>
+        </div>
+        <span class="ev-done">Vergangen</span>
+      </article>
+
+      <!-- Event: Failure Night -->
+      <article data-reveal="" class="ev-row ev-past">
+        <div class="ev-date"><span class="ev-day">12</span><span class="ev-meta">Do · Nov</span></div>
+        <div class="ev-body">
+          <span class="ev-tag">Talk</span>
+          <h4 class="ev-title">Failure Night</h4>
+          <p class="ev-text">Drei bis vier Startups erzählten offen, was beim Aufbau ihres Unternehmens schiefgelaufen ist und was sie daraus gelernt haben.</p>
+        </div>
+        <span class="ev-done">Vergangen</span>
+      </article>
+
+      <!-- Event: Gründungswoche Panel -->
+      <article data-reveal="" class="ev-row ev-past">
+        <div class="ev-date"><span class="ev-day">18</span><span class="ev-meta">Mi · Nov</span></div>
+        <div class="ev-body">
+          <span class="ev-tag">Gründungswoche · Panel</span>
+          <h4 class="ev-title">Panel: Gründen im Studium</h4>
+          <p class="ev-text">Gründerinnen, Gründer und Partner aus Startup-Szene, Universität und Stadt diskutierten im Rahmen der Mainzer Gründungswoche, wie Gründen neben dem Studium gelingt.</p>
+        </div>
+        <span class="ev-done">Vergangen</span>
+      </article>
+
+      <!-- Event: Workshop Umgang mit KI -->
+      <article data-reveal="" class="ev-row ev-past">
+        <div class="ev-date"><span class="ev-day">23</span><span class="ev-meta">Mo · Nov</span></div>
+        <div class="ev-body">
+          <span class="ev-tag">Workshop</span>
+          <h4 class="ev-title">Umgang mit KI</h4>
+          <p class="ev-text">Wie du KI-Tools sinnvoll in Studium, Projekten und beim Gründen einsetzt, praxisnah und mit Raum für eigene Fragen.</p>
+        </div>
+        <span class="ev-done">Vergangen</span>
       </article>
     </div>
   </div>
@@ -224,7 +228,7 @@
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
         <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA">Anfang April 2027 · Termin folgt</span>
-        <a href="https://forms.gle/PLATZHALTER-camp-woche" target="_blank" rel="noopener" style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em;color:#5F0082;background:#fff;padding:16px 30px;border-radius:4px;transition:background .2s ease,color .2s ease" style-hover="background:#D8ADF9;color:#480062">Interesse anmelden</a>
+        <a href="mailto:info@ecm-mainz.de?subject=Anmeldung%20Camp-Woche%202027" style="font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;letter-spacing:.02em;color:#5F0082;background:#fff;padding:16px 30px;border-radius:4px;transition:background .2s ease,color .2s ease" style-hover="background:#D8ADF9;color:#480062">Interesse anmelden</a>
       </div>
     </div>
   </div>
@@ -248,13 +252,13 @@
         <div style="display:flex;flex-direction:column;gap:22px">
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Partner &amp; Unternehmen</span>
-            <a href="mailto:lukas.achenbach@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Lukas Achenbach — President</a>
-            <a href="mailto:lukas.achenbach@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">lukas.achenbach@ecm-mainz.de</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke — President</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">alida.moenke@ecm-mainz.de</a>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Studierende</span>
-            <a href="mailto:lukas.exner@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Lukas Exner — Vice-President</a>
-            <a href="mailto:lukas.exner@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">lukas.exner@ecm-mainz.de</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel — Vice-President</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">helena.sigel@ecm-mainz.de</a>
           </div>
         </div>
       </div>
@@ -273,7 +277,7 @@
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
         <a href="formate.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Unsere Formate</a>
-        <a href="index.html#summer-school" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Summer School</a>
+        <a href="index.html#startups" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Startups</a>
         <a href="index.html#mitglied-werden" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Mitglied werden</a>
       </nav>
       <div style="display:flex;gap:14px">

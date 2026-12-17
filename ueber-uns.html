@@ -41,7 +41,7 @@
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #D8ADF9; letter-spacing: 0.02em;">Über uns</a>
         <a href="formate.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Unsere Formate</a>
-        <a href="index.html#summer-school" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Summer School</a>
+        <a href="index.html#startups" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Startups</a>
         <a href="index.html#mitglied-werden" style="font-size: 14px; font-weight: 600; color: #FFFFFF; background: #5F0082; padding: 12px 24px; border-radius: 4px; letter-spacing: 0.02em; transition: background 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF;">Mitglied werden</a>
       </div>
       <button data-mobile-only="" onClick="{{ toggleMenu }}" aria-label="Menü" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid #373737; border-radius: 4px; cursor: pointer; flex-direction: column; gap: 5px;">
@@ -54,7 +54,7 @@
       <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px clamp(20px, 5vw, 32px) 24px; background: #000000; border-top: 1px solid #373737;">
         <a href="ueber-uns.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #D8ADF9;">Über uns</a>
         <a href="formate.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Unsere Formate</a>
-        <a href="index.html#summer-school" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Summer School</a>
+        <a href="index.html#startups" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Startups</a>
         <a href="index.html#mitglied-werden" onClick="{{ closeMenu }}" style="margin-top: 8px; padding: 16px 0; text-align: center; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #5F0082; border-radius: 4px;">Mitglied werden</a>
       </div>
     </sc-if>
@@ -91,95 +91,46 @@
 
     <div data-period="p1" style="padding-top:clamp(38px,5vw,54px)">
       <p style="font-family:'Poppins',sans-serif;font-size:13px;color:#8E8E8E;margin:0 0 clamp(34px,4vw,48px)">Gewählt auf der 8. Mitgliederversammlung am 01. Juli 2026</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(30px,3.6vw,52px)">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(18px,2.4vw,28px)">
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Lukas Achenbach" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Lukas Achenbach</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Lukas Achenbach</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">President</p>
           <a href="mailto:lukas.achenbach@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">lukas.achenbach@ecm-mainz.de</a>
         </article>
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Lukas Exner" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Lukas Exner</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Lukas Exner</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">Vice-President</p>
           <a href="mailto:lukas.exner@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">lukas.exner@ecm-mainz.de</a>
         </article>
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Alida Mönke" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Alida Mönke</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Alida Mönke</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">MD Finance &amp; Legal</p>
           <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">alida.moenke@ecm-mainz.de</a>
         </article>
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Helena Sigel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Helena Sigel</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Helena Sigel</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">MD People &amp; Culture</p>
           <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">helena.sigel@ecm-mainz.de</a>
         </article>
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Johanna Klemmer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Johanna Klemmer</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Johanna Klemmer</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">MD Communications</p>
           <a href="mailto:johanna.klemmer@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">johanna.klemmer@ecm-mainz.de</a>
         </article>
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Vivienne Hantke" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Vivienne Hantke</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Vivienne Hantke</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">MD Partnerships</p>
           <a href="mailto:vivienne.hantke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">vivienne.hantke@ecm-mainz.de</a>
         </article>
 
-        <article data-card="" style="transition:transform .35s ease, box-shadow .35s ease">
-          <div style="position:relative;width:100%;aspect-ratio:4/5;min-height:380px;overflow:hidden;background:linear-gradient(150deg,#480062 0%,#6D14B3 100%);display:flex;align-items:center;justify-content:center">
-            <img src="" alt="Aparna Haldar" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-            <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2l1.3-2h7.4L16.5 7h3A1.5 1.5 0 0121 8.5V18a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18V8.5z"></path><circle cx="12" cy="13" r="3.6"></circle></svg>
-              <span style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:rgba(255,255,255,.82)">„Foto folgt“</span>
-            </div>
-          </div>
-          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:24px 0 6px">Aparna Haldar</h3>
+        <article data-card="" style="padding:22px 24px 26px;border-top:3px solid #5F0082;background:#FAF6FD;transition:transform .35s ease, box-shadow .35s ease">
+          <h3 style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:22px;color:#000;margin:0 0 6px">Aparna Haldar</h3>
           <p style="font-family:'Poppins',sans-serif;font-weight:500;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#5F0082;margin:0 0 10px">MD International Collaboration</p>
           <a href="mailto:aparna.haldar@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-weight:400;font-size:13px;color:#373737" style-hover="color:#5F0082">aparna.haldar@ecm-mainz.de</a>
         </article>
@@ -243,7 +194,7 @@
       <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#5F0082;margin:0 0 20px">Vorstand</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:2px 32px;margin-bottom:44px">
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Yann Fischer</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Vorsitzender</p></div>
-        <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Darian Kessler</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Stellv. Vorsitzender</p></div>
+        <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Darian Keßler</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Stellv. Vorsitzender</p></div>
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">David Rauen</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Vorstand Finanzen &amp; Recht</p></div>
       </div>
       <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#5F0082;margin:0 0 20px">Erweiterter Vorstand</p>
@@ -268,7 +219,7 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:2px 32px;margin-bottom:44px">
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Niklas Hinrichs</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead Incubator</p></div>
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Ivan Darmograi</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead Marketing</p></div>
-        <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Darian Kessler</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead Partnerships</p></div>
+        <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Darian Keßler</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead Partnerships</p></div>
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Andrea Schmidt</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead Event Management</p></div>
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Malin Müting</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead People &amp; Culture</p></div>
         <div style="padding:16px 0;border-top:1px solid #D9D9D9"><p style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:19px;color:#000;margin:0 0 4px">Jonas Burchert</p><p style="font-family:'Poppins',sans-serif;font-size:13px;color:#373737;margin:0">Team Lead Administration &amp; Sponsorships</p></div>
@@ -302,7 +253,7 @@
     <p data-reveal="" style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#D8ADF9;margin:0 0 18px">Unser Netzwerk</p>
     <h2 data-reveal="" style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:clamp(32px,5vw,64px);line-height:1.02;letter-spacing:-.02em;color:#fff;margin:0 0 22px;max-width:900px;text-wrap:balance">ECM im Herzen des Rhein-Main-Ökosystems.</h2>
     <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der ECM ist nicht allein. Wir arbeiten mit dem Startup-Inkubator LAUNCH Rhein-Main, dem Ökosystem Futury und den anderen studentischen Gründerinitiativen der Region zusammen. Jede Organisation erreicht dabei eine andere Zielgruppe — nebeneinander, nicht übereinander.</p>
-    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der Entrepreneurs Club Mainz verbindet Studierende aus 25+ Fachrichtungen an der JGU, die Unternehmertum, Startups und Innovation begeistert. Workshops, Founder Talks und die ECM Summer School — alles ehrenamtlich organisiert.</p>
+    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der Entrepreneurs Club Mainz verbindet Studierende aus 30+ Studiengängen an der JGU, die Unternehmertum, Startups und Innovation begeistert. Workshops, Founder Talks, die ECM Summer School und die Rocket Pitches — alles ehrenamtlich organisiert.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,2.4vw,28px)">
 
@@ -315,7 +266,7 @@
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:auto">
           <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 14px;background:linear-gradient(120deg,#480062,#6D14B3)">
             <span style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:15px;color:#fff">ECM Mainz</span>
-            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:#E6CFFB">140+ · JGU</span>
+            <span style="font-family:'Poppins',sans-serif;font-size:13px;color:#E6CFFB">180+ · JGU</span>
           </div>
           <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border:1px solid #262626">
             <span style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:15px;color:#D9D9D9">LAUNCH Darmstadt</span>
@@ -385,13 +336,13 @@
         <div style="display:flex;flex-direction:column;gap:22px">
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Partner &amp; Unternehmen</span>
-            <a href="mailto:lukas.achenbach@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Lukas Achenbach — President</a>
-            <a href="mailto:lukas.achenbach@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">lukas.achenbach@ecm-mainz.de</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke — President</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">alida.moenke@ecm-mainz.de</a>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Studierende</span>
-            <a href="mailto:lukas.exner@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Lukas Exner — Vice-President</a>
-            <a href="mailto:lukas.exner@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">lukas.exner@ecm-mainz.de</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel — Vice-President</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">helena.sigel@ecm-mainz.de</a>
           </div>
         </div>
       </div>
@@ -410,7 +361,7 @@
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
         <a href="formate.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Unsere Formate</a>
-        <a href="index.html#summer-school" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Summer School</a>
+        <a href="index.html#startups" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Startups</a>
         <a href="index.html#mitglied-werden" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Mitglied werden</a>
       </nav>
       <div style="display:flex;gap:14px">
