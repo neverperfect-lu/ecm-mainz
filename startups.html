@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta charset="utf-8">
+<title>Für Startups — Entrepreneurs Club Mainz</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { margin: 0; background: #000; font-family: 'Poppins', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #5F0082; text-decoration: none; }
+  a:hover { color: #6D14B3; }
+  img[src=""] { display: none; }
+  img { max-width: 100%; }
+  h1, h2, h3 { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  [data-mobile-only] { display: none !important; }
+  @media (max-width: 880px) {
+    [data-desktop-only] { display: none !important; }
+    [data-mobile-only] { display: flex !important; }
+  }
+  @keyframes ecmBounce { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(10px); opacity: 1; } }
+  /* Formate-Seite: Eventliste */
+  .ev-month { padding-top: clamp(20px, 3vw, 32px); }
+  .ev-month + .ev-month { margin-top: clamp(44px, 6vw, 72px); }
+  .ev-month-title { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); color: #5F0082; margin: 0; padding-bottom: 16px; border-bottom: 2px solid #5F0082; }
+  .ev-row { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 44px); align-items: center; padding: clamp(28px, 3.4vw, 40px) 0; border-bottom: 1px solid #E4E4E4; }
+  .ev-date { display: flex; flex-direction: column; gap: 6px; }
+  .ev-day { font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(52px, 6vw, 72px); line-height: .9; letter-spacing: -.02em; color: #000; font-variant-numeric: tabular-nums; }
+  .ev-day-tba { color: #B9B9B9; }
+  .ev-meta { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #5F0082; }
+  .ev-tag { display: inline-block; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .06em; color: #5F0082; border: 1px solid #D8ADF9; border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; }
+  .ev-title { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.08; color: #000; margin: 0 0 10px; }
+  .ev-text { font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.7; color: #373737; max-width: 60ch; margin: 0; text-wrap: pretty; }
+  .ev-time { font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 14px; color: #000; margin: 14px 0 0; }
+  .ev-cta { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: #fff; background: #5F0082; padding: 16px 28px; border-radius: 4px; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
+  .ev-cta:hover { background: #6D14B3; color: #fff; transform: translateY(-2px); }
+  .ev-past .ev-day { color: #C4C4C4; }
+  .ev-past .ev-title { color: #6b6b6b; }
+  .ev-past .ev-text { color: #8E8E8E; }
+  .ev-done { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .06em; color: #8E8E8E; border: 1px solid #E4E4E4; border-radius: 999px; padding: 9px 16px; white-space: nowrap; }
+  .ev-link { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; color: #5F0082; border: 1px solid #5F0082; padding: 15px 26px; border-radius: 4px; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+  .ev-link:hover { background: #5F0082; color: #fff; }
+  .ev-section-label { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #8E8E8E; margin: clamp(64px, 8vw, 100px) 0 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #D8ADF9; outline-offset: 3px; }
+  @media (max-width: 760px) {
+    .ev-row { grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    .ev-date { flex-direction: row; align-items: baseline; gap: 14px; }
+    .ev-cta, .ev-link { justify-self: stretch; text-align: center; }
+    .ev-done { justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    [style*="ecmBounce"] { animation: none !important; }
+    .ev-cta:hover { transform: none; }
+  }
+  @media (max-width: 480px) { .ct-row { flex-direction: column; } .ct-row > span { min-width: 0 !important; } }
+</style>
+</helmet>
+<div style="background:#fff;overflow-x:hidden">
+
+<nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: blur(14px);">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+      <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+        <span style="font-family: 'League Spartan', sans-serif; font-weight: 900; font-size: clamp(26px, 7vw, 34px); letter-spacing: 0.02em; line-height: 1; color: #D9D9D9;">ECM</span>
+        <span style="width: 2px; height: 34px; background: #5F0082; display: block;"></span>
+        <span style="font-family: 'Poppins', sans-serif; font-weight: 400; font-size: 11px; line-height: 1.25; color: #D8ADF9; letter-spacing: 0.06em;">University<br>of Mainz</span>
+      </a>
+      <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
+        <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
+        <a href="formate.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Unsere Formate</a>
+        <a href="startups.html" aria-current="page" style="font-size: 14px; font-weight: 500; color: #D8ADF9; letter-spacing: 0.02em;">Startups</a>
+        <a href="index.html#mitglied-werden" style="font-size: 14px; font-weight: 600; color: #FFFFFF; background: #5F0082; padding: 12px 24px; border-radius: 4px; letter-spacing: 0.02em; transition: background 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF;">Mitglied werden</a>
+      </div>
+      <button data-mobile-only="" onClick="{{ toggleMenu }}" aria-label="Menü" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid #373737; border-radius: 4px; cursor: pointer; flex-direction: column; gap: 5px;">
+        <span style="display: block; width: 20px; height: 2px; background: #FFFFFF;"></span>
+        <span style="display: block; width: 20px; height: 2px; background: #FFFFFF;"></span>
+        <span style="display: block; width: 20px; height: 2px; background: #FFFFFF;"></span>
+      </button>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px clamp(20px, 5vw, 32px) 24px; background: #000000; border-top: 1px solid #373737;">
+        <a href="ueber-uns.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Über uns</a>
+        <a href="formate.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Unsere Formate</a>
+        <a href="startups.html" onClick="{{ closeMenu }}" aria-current="page" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #D8ADF9;">Startups</a>
+        <a href="index.html#mitglied-werden" onClick="{{ closeMenu }}" style="margin-top: 8px; padding: 16px 0; text-align: center; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #5F0082; border-radius: 4px;">Mitglied werden</a>
+      </div>
+    </sc-if>
+  </nav>
+
+<section style="position:relative;overflow:hidden;background:#000;padding:clamp(118px,20vw,180px) 24px clamp(80px,10vw,120px)">
+  <div style="position:absolute;top:-320px;left:-220px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(109,20,179,.55) 0%,rgba(72,0,98,.28) 42%,rgba(0,0,0,0) 70%);pointer-events:none"></div>
+  <div style="position:relative;max-width:1180px;margin:0 auto">
+    <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">FÜR STARTUPS — ENTREPRENEURS CLUB MAINZ E.V.</p>
+    <h1 style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(46px,8.5vw,116px);line-height:.92;letter-spacing:-.02em;color:#fff;margin:0;text-wrap:balance">Bühne frei<br>für dein Startup.</h1>
+    <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:20px;line-height:1.65;color:#fff;max-width:660px;margin:32px 0 0;text-wrap:pretty">Du gründest in Mainz oder Rheinland-Pfalz? Beim ECM bekommst du eine Bühne, ein Netzwerk aus 180+ Studierenden und Partnern, Workshops, Preisgelder und Zugang zu großen Startup-Messen. Wie das aussieht, haben die Rocket Pitches 2026 gezeigt.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px">
+      <a href="#rocket-pitches" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Rocket Pitches 2026</a>
+      <a href="#vorteile" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Deine Vorteile</a>
+      <a href="#kontakt" style="font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:500;padding:11px 20px;border:1px solid #373737;color:#fff;border-radius:999px" style-hover="border-color:#D8ADF9;color:#D8ADF9">Kontakt</a>
+    </div>
+    <a href="#rocket-pitches" aria-label="Weiter zu den Rocket Pitches" style="display:inline-flex;margin-top:clamp(48px,7vw,86px);animation:ecmBounce 2.2s ease-in-out infinite">
+      <svg width="34" height="46" viewBox="0 0 34 46" fill="none" stroke="#D8ADF9" stroke-width="1.6"><path d="M17 2v30"></path><path d="M6 22l11 11 11-11"></path><path d="M6 34l11 11 11-11" stroke="#5F0082"></path></svg>
+    </a>
+  </div>
+</section>
+
+  <section id="rocket-pitches" style="position: relative; background: #0a0a0a; border-top: 1px solid #1c1c1c; padding: clamp(70px, 13vw, 130px) clamp(20px, 5vw, 32px); overflow: hidden;">
+    <div style="position: absolute; right: -240px; top: -200px; width: min(900px, 160vw); height: min(900px, 160vw); border-radius: 50%; background: radial-gradient(circle, rgba(95,0,130,0.45) 0%, rgba(72,0,98,0.14) 45%, rgba(0,0,0,0) 70%); pointer-events: none;"></div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto;">
+      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Rückblick — 09. Dezember 2026</p>
+      <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 8.4vw, 104px); line-height: 0.95; color: #FFFFFF;">Rocket Pitches 2026</h2>
+      <p data-reveal="" style="margin: clamp(22px, 4vw, 32px) 0 0; font-size: clamp(15px, 3.3vw, 19px); font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 62ch; text-wrap: pretty;">Das größte Startup-Event, das es an der JGU bisher gab: Zehn Teams aus Mainz und Rheinland-Pfalz haben im Atrium Maximum vor einer Jury aus Wirtschaft und Wissenschaft und einem vollen Saal gepitcht. Drei Minuten Pitch, zwei Minuten Fragen, vorher ein Pitch-Training mit der Innovationsagentur Rheinland-Pfalz.</p>
+
+      <figure data-reveal="" style="margin: clamp(40px, 7vw, 64px) 0 0; border-radius: 6px; overflow: hidden; border: 1px solid #262626; background: #1a0024;">
+        <img src="assets/rocket-pitches-2026.jpeg" alt="Gewinnerteams, Jury und ECM-Team bei den Rocket Pitches 2026 im Atrium Maximum der JGU" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;">
+      </figure>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px; margin-top: 16px;">
+        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; background: linear-gradient(140deg, #480062, #6D14B3);">
+          <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #E9D6FA;">1. Platz</span>
+          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">Autica</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; line-height: 1.55; color: #E9D6FA;">2.000 € Preisgeld, gestiftet von der ISB, plus 3 Monate Coworking im Gutenberg Digital Hub Mainz</p>
+        </div>
+        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
+          <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #D8ADF9;">2. Platz</span>
+          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">Feeds</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">1.000 € Preisgeld, gestiftet vom Saentis Family Office</p>
+        </div>
+        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
+          <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #D8ADF9;">3. Platz</span>
+          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">glycles</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">500 € Preisgeld, gestiftet vom Saentis Family Office</p>
+        </div>
+        <div data-reveal="" style="padding: clamp(24px, 4vw, 32px); border-radius: 6px; border: 1px solid #373737; background: #0C0C0C;">
+          <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #D8ADF9;">Publikumspreis</span>
+          <p style="margin: 14px 0 6px; font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); line-height: 1; color: #FFFFFF;">ZeroSpark</p>
+          <p style="margin: 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">Gewählt vom Publikum im Saal</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: clamp(32px, 6vw, 64px); margin-top: clamp(44px, 8vw, 72px);">
+        <div data-reveal="" >
+          <h3 style="margin: 0 0 18px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 4.4vw, 22px); letter-spacing: 0.03em; color: #FFFFFF;">Die Finalisten</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">Autica</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">Caterino</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">DeutscheKIAgenten</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">Feeds</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">glycles</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">iKlinik</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">Leidlos</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">SHARPVOICES</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">WordCapy</span>
+            <span style="padding: 9px 16px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #D9D9D9;">ZeroSpark</span>
+          </div>
+        </div>
+        <div data-reveal="" >
+          <h3 style="margin: 0 0 18px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 4.4vw, 22px); letter-spacing: 0.03em; color: #FFFFFF;">Die Jury</h3>
+          <ul style="margin: 0; padding: 0; list-style: none;">
+            <li style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #262626;"><span style="font-size: 15px; font-weight: 500; color: #FFFFFF;">Sven Gilsdorf</span><span style="font-size: 14px; font-weight: 300; color: #8E8E8E;">ISB Rheinland-Pfalz</span></li>
+            <li style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #262626;"><span style="font-size: 15px; font-weight: 500; color: #FFFFFF;">Sven Greulich</span><span style="font-size: 14px; font-weight: 300; color: #8E8E8E;">Orrick</span></li>
+            <li style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #262626;"><span style="font-size: 15px; font-weight: 500; color: #FFFFFF;">Nicholas Schmid</span><span style="font-size: 14px; font-weight: 300; color: #8E8E8E;">Saentis Family Office</span></li>
+            <li style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #262626; border-bottom: 1px solid #262626;"><span style="font-size: 15px; font-weight: 500; color: #FFFFFF;">Yannick Zimmermann</span><span style="font-size: 14px; font-weight: 300; color: #8E8E8E;">FUTURY</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p data-reveal="" style="margin: clamp(40px, 7vw, 56px) 0 0; font-size: 15px; font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 70ch;">Danke an die ISB und das Saentis Family Office für die Preisgelder, an den Gutenberg Digital Hub für das Coworking, an die Innovationsagentur Rheinland-Pfalz für das Pitch-Training und an alle Teams, Gäste und Helfer:innen. Du gründest und willst beim nächsten Mal auf der Bühne stehen? <a href="#vorteile" style="color: #D8ADF9; font-weight: 500; border-bottom: 1px solid #5F0082;">So machst du mit →</a></p>
+    </div>
+  </section>
+
+  <section id="vorteile" style="background: #FFFFFF; color: #000000; padding: clamp(70px, 13vw, 130px) clamp(20px, 5vw, 32px);">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div data-reveal="" style="container-type: inline-size; max-width: 860px;">
+        <p style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #5F0082;">Deine Vorteile</p>
+        <h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 7vw, 72px); line-height: 0.97; color: #000000; text-wrap: balance;">Was dein Startup vom ECM hat.</h2>
+        <p style="margin: 24px 0 0; font-size: clamp(15px, 3.2vw, 17px); font-weight: 300; line-height: 1.7; color: #373737; max-width: 62ch; text-wrap: pretty;">Mit dem ECM bekommst du Zugang zu einem Netzwerk aus 180+ Studierenden, Gründer:innen, Investoren und Partnern aus der Region, dazu Workshops, Preisgelder und freien Eintritt zu großen Startup-Messen und Konferenzen. Egal ob erste Idee, Prototyp oder gegründetes Startup aus Mainz und Rheinland-Pfalz.</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 24px; margin-top: clamp(40px, 7vw, 64px);">
+        <div data-reveal="" style="padding: clamp(26px, 5vw, 36px) clamp(22px, 5vw, 32px); border: 1px solid #D9D9D9; border-radius: 6px; transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;" style-hover="border-color: #D8ADF9; box-shadow: 0 14px 40px rgba(95,0,130,0.16); transform: translateY(-4px);">
+          <span style="font-size: 28px; line-height: 1; display: block;">🏆</span>
+          <h3 style="margin: 20px 0 10px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 6vw, 21px); letter-spacing: 0.02em; color: #000000;">Bühne & Preise</h3>
+          <p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.6; color: #373737;">Bei den Rocket Pitches stellst du deine Idee vor Jury und Publikum vor. Für die besten Teams gibt es Preisgelder und Coworking im Gutenberg Digital Hub Mainz.</p>
+        </div>
+        <div data-reveal="" style="padding: clamp(26px, 5vw, 36px) clamp(22px, 5vw, 32px); border: 1px solid #D9D9D9; border-radius: 6px; transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;" style-hover="border-color: #D8ADF9; box-shadow: 0 14px 40px rgba(95,0,130,0.16); transform: translateY(-4px);">
+          <span style="font-size: 28px; line-height: 1; display: block;">🤝</span>
+          <h3 style="margin: 20px 0 10px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 6vw, 21px); letter-spacing: 0.02em; color: #000000;">Netzwerk</h3>
+          <p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.6; color: #373737;">Lerne Gründer:innen, Investoren und Partner aus Rhein-Main kennen und finde unter unseren Mitgliedern Mitgründer, Werkstudis und erste Nutzer.</p>
+        </div>
+        <div data-reveal="" style="padding: clamp(26px, 5vw, 36px) clamp(22px, 5vw, 32px); border: 1px solid #D9D9D9; border-radius: 6px; transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;" style-hover="border-color: #D8ADF9; box-shadow: 0 14px 40px rgba(95,0,130,0.16); transform: translateY(-4px);">
+          <span style="font-size: 28px; line-height: 1; display: block;">🛠️</span>
+          <h3 style="margin: 20px 0 10px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 6vw, 21px); letter-spacing: 0.02em; color: #000000;">Workshops</h3>
+          <p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.6; color: #373737;">Pitch-Training, Business Model Design, Sales und KI: In unseren Workshops arbeitest du mit Partnern aus dem Ökosystem direkt an deinem Startup.</p>
+        </div>
+        <div data-reveal="" style="padding: clamp(26px, 5vw, 36px) clamp(22px, 5vw, 32px); border: 1px solid #D9D9D9; border-radius: 6px; transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;" style-hover="border-color: #D8ADF9; box-shadow: 0 14px 40px rgba(95,0,130,0.16); transform: translateY(-4px);">
+          <span style="font-size: 28px; line-height: 1; display: block;">🎟️</span>
+          <h3 style="margin: 20px 0 10px; font-family: 'League Spartan', sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(18px, 6vw, 21px); letter-spacing: 0.02em; color: #000000;">Messen & Konferenzen</h3>
+          <p style="margin: 0; font-size: 15px; font-weight: 300; line-height: 1.6; color: #373737;">Über den ECM bekommst du kostenlosen Zugang zu großen Startup-Messen und Konferenzen, auf denen du Kontakte knüpfst und dein Startup zeigst.</p>
+        </div>
+      </div>
+      <div data-reveal="" data-hero-cta="" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(36px, 6vw, 52px);">
+        <a href="mailto:info@ecm-mainz.de?subject=Startup%20beim%20ECM" style="padding: 17px clamp(26px, 7vw, 40px); background: #5F0082; color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; border-radius: 4px; transition: background 200ms ease, transform 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF; transform: translateY(-2px);">Schreib uns</a>
+        <a href="formate.html" style="padding: 17px clamp(26px, 7vw, 40px); background: transparent; color: #000000; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; border: 1px solid #D9D9D9; border-radius: 4px; transition: border-color 200ms ease;" style-hover="border-color: #5F0082; color: #5F0082;">Zu den Terminen</a>
+      </div>
+    </div>
+  </section>
+
+<section id="kontakt" style="background:#5F0082;padding:clamp(80px,10vw,130px) 24px">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 data-reveal="" style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.02em;color:#fff;margin:0 0 20px">Lass uns sprechen.</h2>
+    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:18px;line-height:1.7;color:#E9D6FA;max-width:600px;margin:0 0 clamp(50px,6vw,78px);text-wrap:pretty">Du willst bei den nächsten Rocket Pitches dabei sein, bei einem Event auftreten oder Studierende für dein Team gewinnen? Schreib uns.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(36px,5vw,72px)">
+      <div data-reveal="">
+        <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25)">Direktkontakt</p>
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <a class="ct-row" href="mailto:info@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff;display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px" style-hover="color:#D8ADF9"><span style="color:#D8ADF9;font-size:15px;min-width:96px">Allgemein</span>info@ecm-mainz.de</a>
+          <a class="ct-row" href="https://instagram.com/ecm_mainz" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff;display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px" style-hover="color:#D8ADF9"><span style="color: rgb(216, 173, 249); font-size: 15px; min-width: 96px;">Instagram</span>@ecm_mainz</a>
+          <a class="ct-row" href="https://www.linkedin.com/company/entrepreneurs-club-mainz" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff;display:flex;flex-wrap:wrap;column-gap:14px;row-gap:2px" style-hover="color:#D8ADF9"><span style="color:#D8ADF9;font-size:15px;min-width:96px">LinkedIn</span>Entrepreneurs Club Mainz</a>
+        </div>
+      </div>
+      <div data-reveal="">
+        <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.25)">Vorstandskontakt</p>
+        <div style="display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Startups, Partner &amp; Unternehmen</span>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke — President</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">alida.moenke@ecm-mainz.de</a>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px">
+            <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Studierende</span>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel — Vice-President</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">helena.sigel@ecm-mainz.de</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#000;padding:clamp(60px,7vw,86px) 24px 40px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:44px;border-bottom:1px solid #262626">
+      <a href="index.html" style="display:flex;align-items:baseline;gap:10px;text-decoration:none">
+        <span style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:24px;color:#fff">ECM</span>
+        <span style="color:#5F0082;font-size:20px;line-height:1">|</span>
+        <span style="font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D9D9D9">University of Mainz</span>
+      </a>
+      <nav style="display:flex;flex-wrap:wrap;gap:28px">
+        <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
+        <a href="formate.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Unsere Formate</a>
+        <a href="startups.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Startups</a>
+        <a href="index.html#mitglied-werden" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Mitglied werden</a>
+      </nav>
+      <div style="display:flex;gap:14px">
+        <a href="https://instagram.com/ecm_mainz" aria-label="Instagram" style="width:38px;height:38px;border:1px solid #373737;display:flex;align-items:center;justify-content:center" style-hover="border-color:#6D14B3">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D9D9D9" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="#D9D9D9" stroke="none"></circle></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/entrepreneurs-club-mainz" aria-label="LinkedIn" style="width:38px;height:38px;border:1px solid #373737;display:flex;align-items:center;justify-content:center" style-hover="border-color:#6D14B3">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#D9D9D9"><path d="M4.98 3.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.3c0-1.3-.03-2.96-1.86-2.96-1.86 0-2.14 1.4-2.14 2.86V21h-4z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding-top:26px">
+      <p style="font-family:'Poppins',sans-serif;font-size:13px;font-weight:300;color:#8E8E8E;margin:0">Entrepreneurs Club Mainz e.V., gegründet 2023 an der Johannes Gutenberg-Universität Mainz</p>
+      <div style="display:flex;gap:22px">
+        <a href="impressum.html" style="font-family:'Poppins',sans-serif;font-size:13px;color:#8E8E8E" style-hover="color:#D8ADF9">Impressum</a>
+        <a href="datenschutz.html" style="font-family:'Poppins',sans-serif;font-size:13px;color:#8E8E8E" style-hover="color:#D8ADF9">Datenschutz</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { scrolled: false, menuOpen: false };
+
+  renderVals() {
+    return {
+      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'transparent',
+      navShadow: this.state.scrolled ? '0 1px 0 #1c1c1c, 0 12px 40px rgba(0,0,0,0.6)' : 'none',
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false })
+    };
+  }
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const s = window.scrollY > 12;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+    this.setupReveal();
+  }
+
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); if (this.io) this.io.disconnect(); }
+
+  setupReveal() {
+    const all = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    all.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity .7s ease, transform .7s ease';
+    });
+    const show = el => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; };
+    if (!('IntersectionObserver' in window)) { all.forEach(show); return; }
+    this.io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        show(e.target);
+        this.io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    all.forEach(el => this.io.observe(el));
+  }
+}
+</script>
+</body>
+</html>
