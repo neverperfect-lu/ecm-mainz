@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="assets/hero-startups.jpeg">
+<script src="./smooth.js" defer></script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <meta charset="utf-8">
-<title>Für Startups — Entrepreneurs Club Mainz</title>
+<title>Für Startups | Entrepreneurs Club Mainz</title>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -78,7 +80,7 @@
 <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: {{ navBlur }}; -webkit-backdrop-filter: {{ navBlur }};">
     <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
       <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
-        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
+        <img src="assets/logo-ecm-hell.png" alt="ECM, Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
       </a>
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
@@ -107,7 +109,7 @@
   <div class="hero-shade"></div>
   <div style="position:absolute;top:-320px;left:-220px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(109,20,179,.55) 0%,rgba(72,0,98,.28) 42%,rgba(0,0,0,0) 70%);pointer-events:none"></div>
   <div style="position:relative;max-width:1180px;margin:0 auto">
-    <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">FÜR STARTUPS — ENTREPRENEURS CLUB MAINZ E.V.</p>
+    <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">FÜR STARTUPS · ENTREPRENEURS CLUB MAINZ E.V.</p>
     <h1 style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(46px,8.5vw,116px);line-height:.92;letter-spacing:-.02em;color:#fff;margin:0;text-wrap:balance">Bühne frei<br>für dein Startup.</h1>
     <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:20px;line-height:1.65;color:#fff;max-width:660px;margin:32px 0 0;text-wrap:pretty">Du gründest in Mainz oder Rheinland-Pfalz? Beim ECM bekommst du eine Bühne, ein Netzwerk aus 180+ Studierenden und Partnern, Workshops, Preisgelder und Zugang zu großen Startup-Messen. Wie das aussieht, haben die Rocket Pitches 2026 gezeigt.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:36px">
@@ -124,7 +126,7 @@
   <section id="rocket-pitches" style="position: relative; background: #0a0a0a; border-top: 1px solid #1c1c1c; padding: clamp(70px, 13vw, 130px) clamp(20px, 5vw, 32px); overflow: hidden;">
     <div style="position: absolute; right: -240px; top: -200px; width: min(900px, 160vw); height: min(900px, 160vw); border-radius: 50%; background: radial-gradient(circle, rgba(95,0,130,0.45) 0%, rgba(72,0,98,0.14) 45%, rgba(0,0,0,0) 70%); pointer-events: none;"></div>
     <div style="position: relative; max-width: 1280px; margin: 0 auto;">
-      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Rückblick — 09. Dezember 2026</p>
+      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Rückblick · 09. Dezember 2026</p>
       <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 8.4vw, 104px); line-height: 0.95; color: #FFFFFF;">Rocket Pitches 2026</h2>
       <p data-reveal="" style="margin: clamp(22px, 4vw, 32px) 0 0; font-size: clamp(15px, 3.3vw, 19px); font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 62ch; text-wrap: pretty;">Das größte Startup-Event, das es an der JGU bisher gab: Zehn Teams aus Mainz und Rheinland-Pfalz haben im Atrium Maximum vor einer Jury aus Wirtschaft und Wissenschaft und einem vollen Saal gepitcht. Drei Minuten Pitch, zwei Minuten Fragen, vorher ein Pitch-Training mit der Innovationsagentur Rheinland-Pfalz.</p>
 
@@ -161,6 +163,17 @@
       </div>
       </div>
 
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: clamp(28px, 5vw, 56px); align-items: center; margin-top: clamp(56px, 9vw, 96px);">
+        <figure data-reveal="" style="margin: 0; border-radius: 6px; overflow: hidden; border: 1px solid #262626; background: #1a0024;">
+          <img src="assets/rp-ob.jpeg" width="1400" height="935" alt="Der Oberbürgermeister der Landeshauptstadt Mainz applaudiert im Publikum der Rocket Pitches" loading="lazy" style="width: 100%; height: auto; display: block;">
+        </figure>
+        <div data-reveal="">
+          <p style="margin: 0 0 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Im Publikum</p>
+          <h3 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 4.6vw, 48px); line-height: 1; color: #FFFFFF;">Auch der Oberbürgermeister war dabei.</h3>
+          <p style="margin: 20px 0 0; font-size: clamp(15px, 3.2vw, 17px); font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 52ch;">Im Atrium Maximum saßen Studierende, Gründer:innen und Gäste aus Wirtschaft, Wissenschaft und Politik, darunter der Oberbürgermeister der Landeshauptstadt Mainz. Die Stadt Mainz hat außerdem den Publikumspreis gestiftet.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -292,12 +305,12 @@
         <div style="display:flex;flex-direction:column;gap:22px">
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Startups, Partner &amp; Unternehmen</span>
-            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke — President</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke, President</a>
             <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">alida.moenke@ecm-mainz.de</a>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Studierende</span>
-            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel — Vice-President</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel, Vice-President</a>
             <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">helena.sigel@ecm-mainz.de</a>
           </div>
         </div>
@@ -310,7 +323,7 @@
   <div style="max-width:1100px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:44px;border-bottom:1px solid #262626">
       <a href="index.html" style="display:flex;align-items:baseline;gap:10px;text-decoration:none">
-        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
+        <img src="assets/logo-ecm-hell.png" alt="ECM, Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
       </a>
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
@@ -380,7 +393,7 @@ class Component extends DCLogic {
         const r = el.parentElement.getBoundingClientRect();
         const c = r.top + r.height / 2 - vh / 2;
         let t = -c * parseFloat(el.dataset.speed);
-        if (el.hasAttribute('data-bg')) { const lim = (el.offsetHeight - el.parentElement.offsetHeight) / 2; t = Math.max(-lim, Math.min(lim, t)); }
+        if (el.hasAttribute('data-bg')) { const lim = Math.max(0, (el.offsetHeight - el.parentElement.offsetHeight) / 2); t = Math.max(-lim, Math.min(lim, t)); }
         el.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
       });
       xs.forEach(el => {
@@ -394,6 +407,10 @@ class Component extends DCLogic {
     this._onPar = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', this._onPar, { passive: true });
     window.addEventListener('resize', this._onPar);
+    window.addEventListener('load', this._onPar);
+    ys.forEach(el => el.addEventListener && el.tagName === 'IMG' && el.addEventListener('load', this._onPar));
+    this._p1 = setTimeout(this._onPar, 300);
+    this._p2 = setTimeout(this._onPar, 1200);
     update();
   }
 

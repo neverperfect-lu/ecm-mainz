@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="assets/hero-start.jpeg">
+<script src="./smooth.js" defer></script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrepreneurs Club Mainz — Where Bold Ideas Become Real Startups</title>
+<title>Entrepreneurs Club Mainz | Studentische Gründerinitiative an der JGU</title>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
   html { scroll-padding-top: 88px; }
@@ -33,6 +35,15 @@
     [data-schedule-row] { grid-template-columns: 1fr !important; gap: 6px !important; }
     [data-hero-cta] > a { flex: 1 1 100%; text-align: center; }
   }
+  .faq-item { border-bottom: 1px solid #D9D9D9; }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-family: 'Poppins', sans-serif; font-size: clamp(16px, 3.4vw, 18px); font-weight: 500; color: #000000; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary:hover { color: #5F0082; }
+  .faq-icon { position: relative; flex: 0 0 auto; width: 16px; height: 16px; }
+  .faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: #5F0082; transition: transform 200ms ease; }
+  .faq-icon::after { transform: rotate(90deg); }
+  .faq-item[open] .faq-icon::after { transform: rotate(0deg); }
+  .faq-item p { margin: 0 0 22px; max-width: 62ch; font-size: 15px; font-weight: 300; line-height: 1.7; color: #373737; }
   .hero-img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; pointer-events: none; will-change: transform; }
   .hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.4) 100%), linear-gradient(0deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,0) 45%); }
   @media (max-width: 760px) { .hero-shade { background: linear-gradient(0deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 60%, rgba(0,0,0,.6) 100%); } }
@@ -49,7 +60,7 @@
   <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: {{ navBlur }}; -webkit-backdrop-filter: {{ navBlur }};">
     <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
       <a href="#top" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
-        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
+        <img src="assets/logo-ecm-hell.png" alt="ECM, Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
       </a>
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
@@ -74,14 +85,14 @@
   </nav>
 
   <header id="top" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: clamp(112px, 24vw, 160px) clamp(20px, 5vw, 32px) clamp(56px, 9vw, 64px); background: #000000; overflow: hidden;">
-    <img class="hero-img" data-bg="" data-speed="0.25" src="assets/hero-start.jpeg" alt="" style="object-position: 65% 35%;">
+    <img class="hero-img" data-bg="" data-speed="0.25" src="assets/hero-start.jpeg" alt="" style="object-position: 70% 40%;">
     <div class="hero-shade"></div>
     <div style="position: absolute; left: -180px; bottom: -220px; width: min(900px, 160vw); height: min(900px, 160vw); border-radius: 50%; background: radial-gradient(circle, rgba(72,0,98,0.55) 0%, rgba(72,0,98,0.18) 45%, rgba(0,0,0,0) 70%); pointer-events: none;"></div>
     <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(217,217,217,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(217,217,217,0.045) 1px, transparent 1px); background-size: 96px 96px; mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%); pointer-events: none;"></div>
     <div style="position: relative; max-width: 1280px; margin: 0 auto; width: 100%;">
       <a href="startups.html" data-reveal="" style="display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; padding: 8px 16px 8px 8px; border: 1px solid #373737; border-radius: 999px; font-size: 13px; font-weight: 500; color: #FFFFFF; background: rgba(95,0,130,0.18); opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused; transition: border-color 200ms ease;" style-hover="border-color: #D8ADF9; color: #FFFFFF;"><span style="padding: 4px 10px; border-radius: 999px; background: #5F0082; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;">Rückblick</span>Rocket Pitches 2026: die Gewinner →</a>
       <p data-reveal="" style="margin: 0 0 28px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">Entrepreneurs Club Mainz e.V.</p>
-      <h1 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 8.4vw, 124px); line-height: 0.95; letter-spacing: -0.01em; color: #FFFFFF; max-width: 10.5em; text-wrap: balance; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 80ms forwards; animation-play-state: paused;" lang="en">Mainz' largest student-run entrepreneurship initiative.</h1>
+      <h1 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(26px, 8.4vw, 124px); line-height: 0.95; letter-spacing: -0.01em; color: #FFFFFF; max-width: 10.5em; text-wrap: balance; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 80ms forwards; animation-play-state: paused;" >Mainz' größte studentische Gründer&shy;initiative.</h1>
       <p data-reveal="" style="margin: clamp(22px, 4vw, 32px) 0 0; font-size: clamp(16px, 3.5vw, 20px); font-weight: 300; line-height: 1.6; color: #D9D9D9; max-width: 56ch; text-wrap: pretty; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 160ms forwards; animation-play-state: paused;">Der ECM ist eine studentische Initiative der Johannes Gutenberg-Universität Mainz. Wir veranstalten und organisieren Events für Mitglieder und Interessierte. In unseren Formaten lernen Studierende Startups näher kennen, finden Freunde und sammeln wertvolle Erfahrung für jeden Karriereweg.</p>
       <div data-reveal="" data-hero-cta="" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 6vw, 44px); opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 240ms forwards; animation-play-state: paused;">
         <a href="#mitglied-werden" style="padding: 17px clamp(26px, 7vw, 40px); background: #5F0082; color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; border-radius: 4px; transition: background 200ms ease, transform 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF; transform: translateY(-2px);">Mitglied werden</a>
@@ -106,6 +117,24 @@
     </div>
   </section>
 
+  <section aria-label="Als Nächstes" style="background: #FFFFFF; color: #000000; padding: clamp(44px, 7vw, 64px) clamp(20px, 5vw, 32px) 0;">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; align-items: stretch;">
+      <div style="display: flex; flex-direction: column; justify-content: center; gap: 10px;">
+        <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #5F0082;">Als Nächstes</p>
+        <p style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(24px, 4vw, 36px); line-height: 1; color: #000000;">Komm vorbei.</p>
+        <a href="formate.html" style="font-size: 14px; font-weight: 600; color: #5F0082; border-bottom: 1px solid #D8ADF9; align-self: flex-start; padding-bottom: 2px;" style-hover="color: #6D14B3;">Alle Termine ansehen →</a>
+      </div>
+      <a href="formate.html#januar" style="display: flex; gap: 20px; align-items: center; padding: 22px 24px; border: 1px solid #D9D9D9; border-radius: 6px; color: #000000; transition: border-color 200ms ease, box-shadow 200ms ease;" style-hover="border-color: #D8ADF9; box-shadow: 0 10px 30px rgba(95,0,130,0.14); color: #000000;">
+        <span style="display: flex; flex-direction: column; align-items: center; min-width: 64px;"><span style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 44px; line-height: 1;">11</span><span style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5F0082;">Mo · Jan</span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 500; color: #5F0082;">Workshop · 16:00 bis 18:00 Uhr</span><span style="font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1;">PitchPerfect</span><span style="font-size: 14px; font-weight: 300; line-height: 1.5; color: #373737;">Lerne, deine Idee in wenigen Minuten überzeugend zu pitchen.</span></span>
+      </a>
+      <a href="formate.html#januar" style="display: flex; gap: 20px; align-items: center; padding: 22px 24px; border: 1px solid #D9D9D9; border-radius: 6px; color: #000000; transition: border-color 200ms ease, box-shadow 200ms ease;" style-hover="border-color: #D8ADF9; box-shadow: 0 10px 30px rgba(95,0,130,0.14); color: #000000;">
+        <span style="display: flex; flex-direction: column; align-items: center; min-width: 64px;"><span style="font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 44px; line-height: 1;">21</span><span style="font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #5F0082;">Do · Jan</span></span>
+        <span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; font-weight: 500; color: #5F0082;">Workshop &amp; Semesterabschluss · 18:00 Uhr</span><span style="font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1;">B2B Sales</span><span style="font-size: 14px; font-weight: 300; line-height: 1.5; color: #373737;">Wie Vertrieb an Unternehmen funktioniert, danach feiern wir das Semesterende.</span></span>
+      </a>
+    </div>
+  </section>
+
   <section id="wer-wir-sind" style="background: #FFFFFF; color: #000000; padding: clamp(70px, 13vw, 130px) clamp(20px, 5vw, 32px);">
     <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: clamp(38px, 6vw, 72px); align-items: center;">
       <div data-reveal="" style="container-type: inline-size; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">
@@ -114,7 +143,7 @@
         <p style="margin: 24px 0 0; font-size: clamp(15px, 3.2vw, 17px); font-weight: 300; line-height: 1.7; color: #373737; max-width: 58ch; text-wrap: pretty;">Unser wichtigstes Ziel ist es, eine echte Community zu schaffen und Menschen zusammenzubringen, die sich auf dem Campus sonst nie über den Weg laufen würden. Studis aus der Wissenschaft lernen, wie sie ihre eigene Idee an den Markt bringen. Aus Zufallsgesprächen zwischen WiWis und Informatikern entstehen die besten Ideen. Unsere Events sind für alle Studiengänge ausgelegt und profitieren von der Vielseitigkeit.</p>
       </div>
       <div data-reveal="" style="position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #480062; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 120ms forwards; animation-play-state: paused;">
-        <img src="assets/community.jpeg" alt="ECM Community — Gruppenfoto" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block;">
+        <img src="assets/community.jpeg" alt="ECM Community, Gruppenfoto" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block;">
       </div>
     </div>
     <div style="max-width: 1280px; margin: clamp(46px, 8vw, 84px) auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 24px;">
@@ -158,7 +187,7 @@
   <section id="momente" style="background: #0a0a0a; padding: clamp(70px, 13vw, 130px) clamp(20px, 5vw, 32px);">
     <div style="max-width: 1280px; margin: 0 auto;">
       <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">Impressionen</p>
-      <h2 data-reveal="" style="margin: 0 0 56px; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 7vw, 72px); line-height: 0.97; color: #FFFFFF; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 80ms forwards; animation-play-state: paused;">Moments that matter.</h2>
+      <h2 data-reveal="" style="margin: 0 0 56px; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 7vw, 72px); line-height: 0.97; color: #FFFFFF; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) 80ms forwards; animation-play-state: paused;">Momente, die bleiben.</h2>
       <div data-collage="" style="display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 120px; gap: 16px;">
         <sc-for list="{{ collage }}" as="c" hint-placeholder-count="6">
           <figure data-reveal="" style="position: relative; margin: 0; grid-column: {{ c.col }}; grid-row: {{ c.row }}; border-radius: 6px; overflow: hidden; background: #1a0024; border: 1px solid #262626; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">
@@ -172,7 +201,7 @@
 
   <section id="summer-school" style="background: #5F0082; padding: clamp(70px, 13vw, 130px) 0; color: #FFFFFF;">
     <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px);">
-      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">Rückblick — Sommersemester 2026</p>
+      <p data-reveal="" style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">Rückblick · Sommersemester 2026</p>
       <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 7vw, 72px); line-height: 0.97; max-width: 18ch; text-wrap: balance; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">Die ECM Summer School</h2>
       
     </div>
@@ -215,11 +244,51 @@
     </div>
   </section>
 
+  <section id="faq" style="background: #FFFFFF; color: #000000; padding: clamp(70px, 12vw, 120px) clamp(20px, 5vw, 32px);">
+    <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: clamp(32px, 6vw, 72px); align-items: start;">
+      <div data-reveal="" style="opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">
+        <p style="margin: 0 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #5F0082;">FAQ</p>
+        <h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(28px, 6vw, 60px); line-height: 0.97; color: #000000;">Häufige Fragen.</h2>
+        <p style="margin: 20px 0 0; font-size: 16px; font-weight: 300; line-height: 1.7; color: #373737; max-width: 40ch;">Deine Frage ist nicht dabei? Schreib uns an <a href="mailto:info@ecm-mainz.de" style="color: #5F0082; font-weight: 500;">info@ecm-mainz.de</a> oder auf Instagram.</p>
+      </div>
+      <div style="border-top: 1px solid #D9D9D9;">
+        <details class="faq-item">
+          <summary>Was kostet die Mitgliedschaft?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>3 € im Monat. Viele unserer Events sind außerdem offen für alle Interessierten und kostenlos, du kannst also auch erst mal reinschnuppern.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Wer kann Mitglied werden?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>Alle, die immatrikuliert sind, egal in welchem Studiengang oder Semester. Du brauchst keine Gründungsidee und kein Vorwissen.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Muss ich selbst gründen wollen?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>Nein. Viele Mitglieder wollen einfach Leute kennenlernen, Startups von innen sehen und Erfahrung sammeln, die in jedem Job hilft.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Wer steckt hinter dem ECM?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>Wir sind alle selbst Studierende. Der Verein wird komplett ehrenamtlich organisiert, vom Vorstand bis zu den einzelnen Teams.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Wie viel Zeit muss ich investieren?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>So viel du möchtest. Du kannst einfach zu den Events kommen, die dich interessieren, oder aktiv in einem unserer Teams mitarbeiten.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ich habe ein Startup. Kann ich mitmachen?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>Ja, melde dich einfach bei uns, auch ohne Mitgliedschaft. Alles zu Pitches, Workshops und Netzwerk findest du auf unserer Seite <a href="startups.html" style="color: #5F0082; font-weight: 500; border-bottom: 1px solid #D8ADF9;">Für Startups</a>.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Wie werde ich Mitglied?<span class="faq-icon" aria-hidden="true"></span></summary>
+          <p>Unser Anmeldeformular ist gerade in Arbeit. Bis dahin schreib uns einfach an <a href="mailto:info@ecm-mainz.de?subject=Mitgliedschaft%20im%20ECM" style="color: #5F0082; font-weight: 500; border-bottom: 1px solid #D8ADF9;">info@ecm-mainz.de</a>, wir melden uns bei dir.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section id="mitglied-werden" style="position: relative; background: #000000; padding: clamp(84px, 15vw, 150px) clamp(20px, 5vw, 32px); overflow: hidden; text-align: center;">
     <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1100px, 180vw); height: min(700px, 120vw); background: radial-gradient(ellipse, rgba(95,0,130,0.5) 0%, rgba(72,0,98,0.14) 45%, rgba(0,0,0,0) 72%); pointer-events: none;"></div>
     <div data-reveal="" style="position: relative; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; opacity: 0; animation: ecmReveal 700ms cubic-bezier(0.22,0.61,0.36,1) forwards; animation-play-state: paused;">
       <h2 style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(30px, 8vw, 88px); line-height: 0.96; color: #FFFFFF; text-wrap: balance;">Bereit, etwas zu bewegen?</h2>
-      <p style="margin: 24px 0 0; font-size: clamp(15px, 3.3vw, 18px); font-weight: 300; line-height: 1.65; color: #D9D9D9; max-width: 60ch; text-wrap: pretty;">Werde Teil von 180+ Studierenden aus 30+ Studiengängen. Kein Aufnahmetest, keine spezielle Voraussetzung — nur der Wille, zu gestalten.</p>
+      <p style="margin: 24px 0 0; font-size: clamp(15px, 3.3vw, 18px); font-weight: 300; line-height: 1.65; color: #D9D9D9; max-width: 60ch; text-wrap: pretty;">Werde Teil von 180+ Studierenden aus 30+ Studiengängen. Kein Aufnahmetest, keine besonderen Voraussetzungen. Du brauchst nur Lust, etwas zu bewegen.</p>
       <a href="mailto:info@ecm-mainz.de?subject=Mitgliedschaft%20im%20ECM" style="margin-top: clamp(32px, 6vw, 44px); padding: 20px clamp(28px, 8vw, 56px); background: #5F0082; color: #FFFFFF; font-size: clamp(15px, 3.4vw, 17px); font-weight: 600; letter-spacing: 0.04em; border-radius: 4px; transition: background 200ms ease, transform 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF; transform: translateY(-2px);">Jetzt Mitglied werden</a>
       <p style="margin: 24px 0 0; font-size: 14px; font-weight: 300; color: #D9D9D9;">Oder schreib uns auf Instagram: <a href="https://instagram.com/ecm_mainz" style="color: #D8ADF9; font-weight: 500;">@ecm_mainz</a></p>
     </div>
@@ -228,11 +297,11 @@
   <footer style="background: #000000; border-top: 1px solid #1c1c1c; padding: clamp(46px, 9vw, 64px) clamp(20px, 5vw, 32px) 32px;">
     <div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: clamp(28px, 5vw, 40px); align-items: start;">
       <a href="#top" style="display: flex; align-items: center; gap: 14px;">
-        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
+        <img src="assets/logo-ecm-hell.png" alt="ECM, Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
       </a>
       <div style="display: flex; flex-wrap: wrap; gap: 12px 28px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Über uns</a>
-        <a href="formate.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Formate</a>
+        <a href="formate.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Unsere Formate</a>
         <a href="startups.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Für Startups</a>
         <a href="#mitglied-werden" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Mitglied werden</a>
       </div>
@@ -281,7 +350,7 @@ class Component extends DCLogic {
         ticking = false;
         const sec = heroImg.parentElement.getBoundingClientRect();
         const c = sec.top + sec.height / 2 - window.innerHeight / 2;
-        const lim = (heroImg.offsetHeight - heroImg.parentElement.offsetHeight) / 2;
+        const lim = Math.max(0, (heroImg.offsetHeight - heroImg.parentElement.offsetHeight) / 2);
         const t = Math.max(-lim, Math.min(lim, -c * 0.25));
         heroImg.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
       };
@@ -289,9 +358,13 @@ class Component extends DCLogic {
       window.addEventListener('scroll', this._onPar, { passive: true });
       window.addEventListener('resize', this._onPar);
       upd();
+      window.addEventListener('load', this._onPar);
+      heroImg.addEventListener('load', this._onPar);
+      this._p1 = setTimeout(this._onPar, 300);
+      this._p2 = setTimeout(this._onPar, 1200);
     }
 
-    const targets = [180, 30, 2023];
+    const targets = [180, 30, 0];
     const dur = 2800;
     const t0 = performance.now();
     const tick = (now) => {
@@ -304,6 +377,7 @@ class Component extends DCLogic {
 
     // Slower, eased anchor scrolling (replaces CSS scroll-behavior: smooth)
     this._onAnchor = (ev) => {
+      if (window.__lenis) return;
       const a = ev.target.closest && ev.target.closest('a[href^="#"]');
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
@@ -384,7 +458,7 @@ class Component extends DCLogic {
         body: 'Hands-on Sessions statt trockener Vorlesung: Pitch-Training, Business Model Design, Legal Basics und AI Tools gemeinsam mit Partnern aus dem Ökosystem. Die praktische Abwechslung zur theoretischen Uni.',
         stats: ['Hands-on', 'Mit Partnern'] },
       { label: 'Start-Up Events', title: 'Rocket Pitches', img: 'assets/rocket-pitches-2026.jpeg',
-        body: 'Unser größtes Format: Bei den Rocket Pitches stellen Studierende, Forschende und junge Startups aus Mainz und Rheinland-Pfalz ihre Idee vor einer Jury aus Wirtschaft und Wissenschaft vor – drei Minuten Pitch, zwei Minuten Fragen. Vorher gibt es ein Pitch-Training, am Ende Preisgelder und Coworking-Plätze für die besten Teams. Und für alle im Publikum: ein Abend voller Ideen und Leute, die etwas bewegen wollen.',
+        body: 'Unser größtes Format: Bei den Rocket Pitches stellen Studierende, Forschende und junge Startups aus Mainz und Rheinland-Pfalz ihre Idee vor einer Jury aus Wirtschaft und Wissenschaft vor. Drei Minuten Pitch, zwei Minuten Fragen. Vorher gibt es ein Pitch-Training, am Ende Preisgelder und Coworking-Plätze für die besten Teams. Und für alle im Publikum: ein Abend voller Ideen und Leute, die etwas bewegen wollen.',
         stats: ['3 Min. Pitch + 2 Min. Fragen', 'Jury aus Wirtschaft & Wissenschaft', 'Preisgelder & Coworking'] },
       { label: 'Social Events', title: 'Social Events', img: 'assets/f-social.jpeg',
         body: 'Natürlich dürfen das zweiwöchentliche Baron-Treffen, Drink and Pitch und die Weihnachtsfeier nicht fehlen, weil das Netzwerk auch nach dem Event weitergeht. Wir veranstalten jedes Semester auch Social Events zum Kennenlernen und Abschalten. Mini-Golf, Bowling, Bar-Besuche...',
@@ -407,7 +481,7 @@ class Component extends DCLogic {
       heroStats: [
         { value: this.state.counts[0] + '+', label: 'Mitglieder' },
         { value: this.state.counts[1] + '+', label: 'Studiengänge' },
-        { value: String(this.state.counts[2]), label: 'Gegründet' }
+        { value: '2023', label: 'Gegründet' }
       ],
 
       marquee: [...names, ...names, ...names, ...names],

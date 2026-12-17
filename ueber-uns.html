@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" as="image" href="assets/hero-ueber-uns.jpeg">
+<script src="./smooth.js" defer></script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <meta charset="utf-8">
-<title>Über uns — Entrepreneurs Club Mainz</title>
+<title>Über uns | Entrepreneurs Club Mainz</title>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -40,7 +42,7 @@
 <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease; background: {{ navBg }}; box-shadow: {{ navShadow }}; backdrop-filter: {{ navBlur }}; -webkit-backdrop-filter: {{ navBlur }};">
     <div style="max-width: 1280px; margin: 0 auto; padding: 14px clamp(16px, 4vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px;">
       <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
-        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
+        <img src="assets/logo-ecm-hell.png" alt="ECM, Entrepreneurs Club Mainz, University of Mainz" style="height: clamp(34px, 8vw, 42px); width: auto; display: block;">
       </a>
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #D8ADF9; letter-spacing: 0.02em;">Über uns</a>
@@ -69,9 +71,9 @@
   <div class="hero-shade"></div>
   <div style="position:absolute;top:-320px;left:-220px;width:820px;height:820px;border-radius:50%;background:radial-gradient(circle,rgba(109,20,179,.55) 0%,rgba(72,0,98,.28) 42%,rgba(0,0,0,0) 70%);pointer-events:none"></div>
   <div style="position:relative;max-width:1180px;margin:0 auto">
-    <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">ÜBER UNS — ENTREPRENEURS CLUB MAINZ E.V.</p>
+    <p style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#D8ADF9;margin:0 0 26px">ÜBER UNS · ENTREPRENEURS CLUB MAINZ E.V.</p>
     <h1 style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(46px,8.5vw,116px);line-height:.92;letter-spacing:-.02em;color:#fff;margin:0;text-wrap:balance">Menschen hinter<br>dem Club.</h1>
-    <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:20px;line-height:1.65;color:#fff;max-width:660px;margin:32px 0 0;text-wrap:pretty">Lerne das Team kennen, das ECM aufbaut und erfahre, wie wir ins Ökosystem der Rhein-Main-Region eingebettet sind.</p>
+    <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:20px;line-height:1.65;color:#fff;max-width:660px;margin:32px 0 0;text-wrap:pretty">Lerne das Team kennen, das den ECM aufbaut, und erfahre, wie wir ins Ökosystem der Rhein-Main-Region eingebettet sind.</p>
     <a href="#vorstand" aria-label="Weiter zum Vorstand" style="display:inline-flex;margin-top:clamp(48px,7vw,86px);animation:ecmBounce 2.2s ease-in-out infinite">
       <svg width="34" height="46" viewBox="0 0 34 46" fill="none" stroke="#D8ADF9" stroke-width="1.6"><path d="M17 2v30"></path><path d="M6 22l11 11 11-11"></path><path d="M6 34l11 11 11-11" stroke="#5F0082"></path></svg>
     </a>
@@ -81,7 +83,7 @@
 <section id="vorstand" style="background:#fff;padding:clamp(80px,10vw,130px) 24px">
   <div style="max-width:1180px;margin:0 auto">
     <p data-reveal="" style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#5F0082;margin:0 0 18px">Vorstand &amp; Departments</p>
-    <h2 data-reveal="" style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.02em;color:#000;margin:0 0 20px">Das Team hinter ECM.</h2>
+    <h2 data-reveal="" style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:clamp(34px,5.4vw,68px);line-height:1;letter-spacing:-.02em;color:#000;margin:0 0 20px">Das Team hinter dem ECM.</h2>
     <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.7;color:#373737;max-width:640px;margin:0 0 clamp(40px,5vw,56px);text-wrap:pretty">Der ECM wird seit seiner Gründung 2023 von Studierenden ehrenamtlich aufgebaut. Wechsle zwischen den Amtsperioden, um alle bisherigen Vorstände zu sehen.</p>
 
     <!-- REDAKTION: Für eine neue Amtsperiode je einen [data-tab] Button und ein [data-period] Panel mit derselben ID ergänzen -->
@@ -258,14 +260,14 @@
   <div style="max-width:1180px;margin:0 auto">
     <p data-reveal="" style="font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#D8ADF9;margin:0 0 18px">Unser Netzwerk</p>
     <h2 data-reveal="" style="font-family:'League Spartan',sans-serif;font-weight:700;font-size:clamp(32px,5vw,64px);line-height:1.02;letter-spacing:-.02em;color:#fff;margin:0 0 22px;max-width:900px;text-wrap:balance">ECM im Herzen des Rhein-Main-Ökosystems.</h2>
-    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der ECM ist nicht allein. Wir arbeiten mit dem Startup-Inkubator LAUNCH Rhein-Main, dem Ökosystem Futury und den anderen studentischen Gründerinitiativen der Region zusammen. Jede Organisation erreicht dabei eine andere Zielgruppe — nebeneinander, nicht übereinander.</p>
-    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der Entrepreneurs Club Mainz verbindet Studierende aus 30+ Studiengängen an der JGU, die Unternehmertum, Startups und Innovation begeistert. Workshops, Founder Talks, die ECM Summer School und die Rocket Pitches — alles ehrenamtlich organisiert.</p>
+    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der ECM ist nicht allein. Wir arbeiten mit dem Startup-Inkubator LAUNCH Rhein-Main, dem Ökosystem Futury und den anderen studentischen Gründerinitiativen der Region zusammen. Jede Organisation erreicht dabei eine andere Zielgruppe. Wir arbeiten nebeneinander, nicht gegeneinander.</p>
+    <p data-reveal="" style="font-family:'Poppins',sans-serif;font-weight:300;font-size:17px;line-height:1.75;color:#D9D9D9;max-width:720px;margin:0 0 clamp(48px,6vw,72px);text-wrap:pretty">Der Entrepreneurs Club Mainz verbindet Studierende aus 30+ Studiengängen an der JGU, die Unternehmertum, Startups und Innovation begeistert. Workshops, Founder Talks, die ECM Summer School und die Rocket Pitches: alles ehrenamtlich organisiert.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:clamp(20px,2.4vw,28px)">
 
       <div data-org="" style="background:#0C0C0C;border:1px solid #262626;padding:clamp(28px,3vw,38px);display:flex;flex-direction:column;gap:22px">
         <div style="display:flex;flex-direction:column;gap:8px">
-          <div style="background:#fff;border-radius:4px;height:110px;display:flex;align-items:center;justify-content:center;padding:0 24px;margin-bottom:10px"><img src="assets/logo-ecm.png" alt="ECM – Entrepreneurs Club Mainz" style="display:block;width:min(220px,80%);height:56px;object-fit:contain;object-position:center"></div>
+          <div style="background:#fff;border-radius:4px;height:110px;display:flex;align-items:center;justify-content:center;padding:0 24px;margin-bottom:10px"><img src="assets/logo-ecm.png" alt="ECM, Entrepreneurs Club Mainz" style="display:block;width:min(220px,80%);height:56px;object-fit:contain;object-position:center"></div>
           <p style="font-family:'Poppins',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8E8E8E;margin:0">Communities</p>
           <p style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(40px,5vw,58px);line-height:1;color:#fff;margin:0">800+</p>
           <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;line-height:1.6;color:#D9D9D9;margin:0">Studierende in den vier Initiativen an ihren Hochschulen, der größte Teil des Netzwerks.</p>
@@ -295,7 +297,7 @@
           <div style="background:#fff;border-radius:4px;height:110px;display:flex;align-items:center;justify-content:center;padding:0 24px;margin-bottom:10px"><img src="assets/logo-launch.png" alt="LAUNCH Rhein-Main" style="display:block;width:min(220px,80%);height:56px;object-fit:contain;object-position:center"></div>
           <p style="font-family:'Poppins',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8E8E8E;margin:0">Inkubator</p>
           <p style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.05;color:#fff;margin:0">LAUNCH Rhein-Main</p>
-          <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;line-height:1.6;color:#D9D9D9;margin:0">Der studentisch geführte Startup-Inkubator, gegründet als Joint Venture von ECM und drei weiteren Initiativen. Im 10-wöchigen Winter Batch geht es von der Idee zum Startup — mit Workshops, Mentoring und einem Demo Day vor Investoren. Zielgruppe: Studierende mit Gründungsidee.</p>
+          <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;line-height:1.6;color:#D9D9D9;margin:0">Der studentisch geführte Startup-Inkubator, gegründet als Joint Venture von ECM und drei weiteren Initiativen. Im 10-wöchigen Winter Batch geht es von der Idee zum Startup, mit Workshops, Mentoring und einem Demo Day vor Investoren. Zielgruppe: Studierende mit Gründungsidee.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;margin-top:auto">
           <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -311,7 +313,7 @@
           <div style="background:#fff;border-radius:4px;height:110px;display:flex;align-items:center;justify-content:center;padding:0 24px;margin-bottom:10px"><img src="assets/logo-futury.png" alt="FUTURY" style="display:block;width:min(220px,80%);height:56px;object-fit:contain;object-position:center"></div>
           <p style="font-family:'Poppins',sans-serif;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8E8E8E;margin:0">Ökosystem</p>
           <p style="font-family:'League Spartan',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.05;color:#fff;margin:0">Futury</p>
-          <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;line-height:1.6;color:#D9D9D9;margin:0">The Future Factory für Rhein-Main, gefördert vom Bundesministerium für Wirtschaft im Leuchtturmwettbewerb Startup Factories. LAUNCH ist als Early-Stage-Programm offizieller Bestandteil von Futury. Zielgruppe: Startups, Unternehmen und Partner der Region.</p>
+          <p style="font-family:'Poppins',sans-serif;font-weight:300;font-size:14px;line-height:1.6;color:#D9D9D9;margin:0">The Future Factory für Rhein-Main, gefördert vom Bund im Leuchtturmwettbewerb Startup Factories. LAUNCH ist als Early-Stage-Programm offizieller Bestandteil von Futury. Zielgruppe: Startups, Unternehmen und Partner der Region.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;margin-top:auto">
           <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -345,12 +347,12 @@
         <div style="display:flex;flex-direction:column;gap:22px">
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Partner &amp; Unternehmen</span>
-            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke — President</a>
+            <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Alida Mönke, President</a>
             <a href="mailto:alida.moenke@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">alida.moenke@ecm-mainz.de</a>
           </div>
           <div style="display:flex;flex-direction:column;gap:5px">
             <span style="font-family:'Poppins',sans-serif;font-size:14px;color:#D8ADF9">Für Studierende</span>
-            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel — Vice-President</a>
+            <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:17px;color:#fff" style-hover="color:#D8ADF9">Helena Sigel, Vice-President</a>
             <a href="mailto:helena.sigel@ecm-mainz.de" style="font-family:'Poppins',sans-serif;font-size:14px;color:#E9D6FA" style-hover="color:#fff">helena.sigel@ecm-mainz.de</a>
           </div>
         </div>
@@ -363,7 +365,7 @@
   <div style="max-width:1100px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;padding-bottom:44px;border-bottom:1px solid #262626">
       <a href="index.html" style="display:flex;align-items:baseline;gap:10px;text-decoration:none">
-        <img src="assets/logo-ecm-hell.png" alt="ECM – Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
+        <img src="assets/logo-ecm-hell.png" alt="ECM, Entrepreneurs Club Mainz, University of Mainz" style="height: 44px; width: auto; display: block;">
       </a>
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
@@ -436,7 +438,7 @@ class Component extends DCLogic {
         const r = el.parentElement.getBoundingClientRect();
         const c = r.top + r.height / 2 - vh / 2;
         let t = -c * parseFloat(el.dataset.speed);
-        if (el.hasAttribute('data-bg')) { const lim = (el.offsetHeight - el.parentElement.offsetHeight) / 2; t = Math.max(-lim, Math.min(lim, t)); }
+        if (el.hasAttribute('data-bg')) { const lim = Math.max(0, (el.offsetHeight - el.parentElement.offsetHeight) / 2); t = Math.max(-lim, Math.min(lim, t)); }
         el.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
       });
       xs.forEach(el => {
@@ -450,6 +452,10 @@ class Component extends DCLogic {
     this._onPar = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', this._onPar, { passive: true });
     window.addEventListener('resize', this._onPar);
+    window.addEventListener('load', this._onPar);
+    ys.forEach(el => el.addEventListener && el.tagName === 'IMG' && el.addEventListener('load', this._onPar));
+    this._p1 = setTimeout(this._onPar, 300);
+    this._p2 = setTimeout(this._onPar, 1200);
     update();
   }
 
