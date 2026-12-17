@@ -33,7 +33,11 @@
     [data-schedule-row] { grid-template-columns: 1fr !important; gap: 6px !important; }
     [data-hero-cta] > a { flex: 1 1 100%; text-align: center; }
   }
+  .hero-img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; pointer-events: none; will-change: transform; }
+  .hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.4) 100%), linear-gradient(0deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,0) 45%); }
+  @media (max-width: 760px) { .hero-shade { background: linear-gradient(0deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 60%, rgba(0,0,0,.6) 100%); } }
   @media (prefers-reduced-motion: reduce) {
+    .hero-img { transform: none !important; }
     html { scroll-behavior: auto; }
     [data-reveal] { opacity: 1 !important; animation: none !important; }
     [data-marquee] { animation: none !important; }
@@ -50,7 +54,7 @@
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
         <a href="formate.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Unsere Formate</a>
-        <a href="startups.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Startups</a>
+        <a href="startups.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Für Startups</a>
         <a href="#mitglied-werden" style="font-size: 14px; font-weight: 600; color: #FFFFFF; background: #5F0082; padding: 12px 24px; border-radius: 4px; letter-spacing: 0.02em; transition: background 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF;">Mitglied werden</a>
       </div>
       <button data-mobile-only="" onClick="{{ toggleMenu }}" aria-label="Menü" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid #373737; border-radius: 4px; cursor: pointer; flex-direction: column; gap: 5px;">
@@ -63,13 +67,15 @@
       <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px clamp(20px, 5vw, 32px) 24px; background: #000000; border-top: 1px solid #373737;">
         <a href="ueber-uns.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Über uns</a>
         <a href="formate.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Unsere Formate</a>
-        <a href="startups.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Startups</a>
+        <a href="startups.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Für Startups</a>
         <a href="#mitglied-werden" onClick="{{ closeMenu }}" style="margin-top: 8px; padding: 16px 0; text-align: center; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #5F0082; border-radius: 4px;">Mitglied werden</a>
       </div>
     </sc-if>
   </nav>
 
   <header id="top" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: clamp(112px, 24vw, 160px) clamp(20px, 5vw, 32px) clamp(56px, 9vw, 64px); background: #000000; overflow: hidden;">
+    <img class="hero-img" data-bg="" data-speed="0.25" src="assets/hero-start.jpeg" alt="" style="object-position: 65% 35%;">
+    <div class="hero-shade"></div>
     <div style="position: absolute; left: -180px; bottom: -220px; width: min(900px, 160vw); height: min(900px, 160vw); border-radius: 50%; background: radial-gradient(circle, rgba(72,0,98,0.55) 0%, rgba(72,0,98,0.18) 45%, rgba(0,0,0,0) 70%); pointer-events: none;"></div>
     <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(217,217,217,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(217,217,217,0.045) 1px, transparent 1px); background-size: 96px 96px; mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%); pointer-events: none;"></div>
     <div style="position: relative; max-width: 1280px; margin: 0 auto; width: 100%;">
@@ -227,7 +233,7 @@
       <div style="display: flex; flex-wrap: wrap; gap: 12px 28px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Über uns</a>
         <a href="formate.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Formate</a>
-        <a href="startups.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Startups</a>
+        <a href="startups.html" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Für Startups</a>
         <a href="#mitglied-werden" style="font-size: 14px; font-weight: 400; color: #D9D9D9;">Mitglied werden</a>
       </div>
       <div style="display: flex; gap: 12px; justify-content: flex-start;">
@@ -267,6 +273,23 @@ class Component extends DCLogic {
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
     this._onScroll();
+
+    const heroImg = document.querySelector('.hero-img');
+    if (heroImg && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      let ticking = false;
+      const upd = () => {
+        ticking = false;
+        const sec = heroImg.parentElement.getBoundingClientRect();
+        const c = sec.top + sec.height / 2 - window.innerHeight / 2;
+        const lim = (heroImg.offsetHeight - heroImg.parentElement.offsetHeight) / 2;
+        const t = Math.max(-lim, Math.min(lim, -c * 0.25));
+        heroImg.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
+      };
+      this._onPar = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+      window.addEventListener('scroll', this._onPar, { passive: true });
+      window.addEventListener('resize', this._onPar);
+      upd();
+    }
 
     const targets = [180, 30, 2023];
     const dur = 2800;
@@ -338,6 +361,7 @@ class Component extends DCLogic {
 
   componentWillUnmount() {
     window.removeEventListener('scroll', this._onScroll);
+    if (this._onPar) { window.removeEventListener('scroll', this._onPar); window.removeEventListener('resize', this._onPar); }
     if (this._fallback) window.removeEventListener('scroll', this._fallback);
     clearTimeout(this._t1);
     clearTimeout(this._t2);
@@ -373,7 +397,7 @@ class Component extends DCLogic {
     const i = Math.min(this.state.tab, formats.length - 1);
 
     return {
-      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'transparent',
+      navBg: this.state.scrolled || this.state.menuOpen ? 'rgba(0,0,0,0.92)' : 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%)',
       navBlur: this.state.scrolled || this.state.menuOpen ? 'blur(14px)' : 'none',
       navShadow: this.state.scrolled ? '0 1px 0 #1c1c1c, 0 12px 40px rgba(0,0,0,0.6)' : 'none',
       menuOpen: this.state.menuOpen,

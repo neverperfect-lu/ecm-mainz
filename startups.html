@@ -62,21 +62,9 @@
   }
   @media (max-width: 480px) { .ct-row { flex-direction: column; } .ct-row > span { min-width: 0 !important; } }
   /* Startups: Parallax-Collage + Foto-Band */
-  .pc { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 2vw, 20px); margin-top: clamp(48px, 8vw, 88px); align-items: start; }
-  .pc-col { display: flex; flex-direction: column; gap: clamp(12px, 2vw, 20px); }
-  .pc-col-2 { margin-top: clamp(40px, 8vw, 110px); }
-  .pc-col-3 { margin-top: clamp(10px, 3vw, 40px); }
-  .pc img { width: 100%; object-fit: cover; display: block; border-radius: 6px; border: 1px solid #262626; background: #1a0024; }
   .strip { display: flex; flex-direction: column; gap: clamp(12px, 2vw, 18px); }
   .strip-row { display: flex; gap: clamp(12px, 2vw, 18px); width: max-content; padding-left: clamp(20px, 5vw, 32px); }
-  .strip-row img { height: clamp(170px, 24vw, 300px); width: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; display: block; background: #1a0024; }
-  @media (max-width: 760px) {
-    .pc { grid-template-columns: 1fr 1fr; margin-top: 40px; }
-    .pc-col { transform: none !important; }
-    .pc-col-2 { margin-top: 48px; }
-    .pc-col-3 { grid-column: 1 / -1; flex-direction: row; margin-top: 0; }
-    .pc-col-3 img { width: calc(50% - 6px); aspect-ratio: 4 / 5 !important; }
-  }
+  .strip-row img { height: clamp(200px, 26vw, 340px); width: auto; flex: 0 0 auto; border-radius: 6px; display: block; background: #1a0024; }
   /* Hero mit Foto + Parallax */
   .hero-img { position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; pointer-events: none; will-change: transform; }
   .hero-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.74) 45%, rgba(0,0,0,.38) 100%), linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 40%); }
@@ -95,7 +83,7 @@
       <div data-desktop-only="" style="display: flex; align-items: center; gap: 36px;">
         <a href="ueber-uns.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Über uns</a>
         <a href="formate.html" style="font-size: 14px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.02em;" style-hover="color: #D8ADF9;">Unsere Formate</a>
-        <a href="startups.html" aria-current="page" style="font-size: 14px; font-weight: 500; color: #D8ADF9; letter-spacing: 0.02em;">Startups</a>
+        <a href="startups.html" aria-current="page" style="font-size: 14px; font-weight: 500; color: #D8ADF9; letter-spacing: 0.02em;">Für Startups</a>
         <a href="index.html#mitglied-werden" style="font-size: 14px; font-weight: 600; color: #FFFFFF; background: #5F0082; padding: 12px 24px; border-radius: 4px; letter-spacing: 0.02em; transition: background 200ms ease;" style-hover="background: #6D14B3; color: #FFFFFF;">Mitglied werden</a>
       </div>
       <button data-mobile-only="" onClick="{{ toggleMenu }}" aria-label="Menü" style="display: none; align-items: center; justify-content: center; width: 44px; height: 44px; background: transparent; border: 1px solid #373737; border-radius: 4px; cursor: pointer; flex-direction: column; gap: 5px;">
@@ -108,7 +96,7 @@
       <div style="display: flex; flex-direction: column; gap: 4px; padding: 8px clamp(20px, 5vw, 32px) 24px; background: #000000; border-top: 1px solid #373737;">
         <a href="ueber-uns.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Über uns</a>
         <a href="formate.html" onClick="{{ closeMenu }}" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #FFFFFF;">Unsere Formate</a>
-        <a href="startups.html" onClick="{{ closeMenu }}" aria-current="page" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #D8ADF9;">Startups</a>
+        <a href="startups.html" onClick="{{ closeMenu }}" aria-current="page" style="padding: 14px 0; font-size: 16px; font-weight: 500; color: #D8ADF9;">Für Startups</a>
         <a href="index.html#mitglied-werden" onClick="{{ closeMenu }}" style="margin-top: 8px; padding: 16px 0; text-align: center; font-size: 16px; font-weight: 600; color: #FFFFFF; background: #5F0082; border-radius: 4px;">Mitglied werden</a>
       </div>
     </sc-if>
@@ -140,22 +128,7 @@
       <h2 data-reveal="" style="margin: 0; font-family: 'League Spartan', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 8.4vw, 104px); line-height: 0.95; color: #FFFFFF;">Rocket Pitches 2026</h2>
       <p data-reveal="" style="margin: clamp(22px, 4vw, 32px) 0 0; font-size: clamp(15px, 3.3vw, 19px); font-weight: 300; line-height: 1.7; color: #D9D9D9; max-width: 62ch; text-wrap: pretty;">Das größte Startup-Event, das es an der JGU bisher gab: Zehn Teams aus Mainz und Rheinland-Pfalz haben im Atrium Maximum vor einer Jury aus Wirtschaft und Wissenschaft und einem vollen Saal gepitcht. Drei Minuten Pitch, zwei Minuten Fragen, vorher ein Pitch-Training mit der Innovationsagentur Rheinland-Pfalz.</p>
 
-      <div class="pc" aria-label="Fotos von den Rocket Pitches 2026">
-        <div class="pc-col" data-speed="0.06">
-          <img src="assets/rp-speaker.jpeg" alt="Pitch vor vollem Saal im Atrium Maximum" loading="lazy" style="aspect-ratio: 3 / 2;">
-          <img src="assets/rp-pokal.jpeg" alt="Pokal für den ersten Platz" loading="lazy" style="aspect-ratio: 4 / 5;">
-        </div>
-        <div class="pc-col pc-col-2" data-speed="-0.08">
-          <img src="assets/rp-pitch-glycles.jpeg" alt="Pitch von glycles" loading="lazy" style="aspect-ratio: 2 / 3;">
-          <img src="assets/rp-broschuere.jpeg" alt="Broschüre der Rocket Pitches mit allen Startups" loading="lazy" style="aspect-ratio: 3 / 2;">
-        </div>
-        <div class="pc-col pc-col-3" data-speed="0.14">
-          <img src="assets/rp-interview.jpeg" alt="Interview für Social Media während des Events" loading="lazy" style="aspect-ratio: 4 / 5;">
-          <img src="assets/hero-formate.jpeg" alt="Fragen der Jury nach dem Pitch" loading="lazy" style="aspect-ratio: 3 / 2;">
-        </div>
-      </div>
-
-      <p data-reveal="" style="margin: clamp(56px, 9vw, 96px) 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Die Gewinner</p>
+      <p data-reveal="" style="margin: clamp(44px, 7vw, 72px) 0 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #D8ADF9;">Die Gewinner</p>
       <figure data-reveal="" style="margin: clamp(40px, 7vw, 64px) 0 0; border-radius: 6px; overflow: hidden; border: 1px solid #262626; background: #1a0024;">
         <img src="assets/rocket-pitches-2026.jpeg" alt="Gewinnerteams, Jury und ECM-Team bei den Rocket Pitches 2026 im Atrium Maximum der JGU" loading="lazy" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;">
       </figure>
@@ -247,20 +220,20 @@
     </div>
     <div class="strip">
       <div class="strip-row" data-xdist="520">
-        <img src="assets/rp-speaker.jpeg" alt="Pitch im Atrium Maximum" loading="lazy">
-        <img src="assets/hero-ueber-uns.jpeg" alt="Netzwerken nach den Pitches" loading="lazy">
-        <img src="assets/rp-pitch-glycles.jpeg" alt="Pitch von glycles" loading="lazy">
-        <img src="assets/rocket-pitches-2026.jpeg" alt="Gewinner, Jury und ECM-Team" loading="lazy">
-        <img src="assets/rp-timer.jpeg" alt="Pitch-Timer auf drei Minuten" loading="lazy">
-        <img src="assets/rp-interview.jpeg" alt="Interview während des Events" loading="lazy">
+        <img src="assets/rp-speaker.jpeg" width="1400" height="935" alt="Pitch im Atrium Maximum" loading="lazy">
+        <img src="assets/hero-ueber-uns.jpeg" width="1920" height="1282" alt="Netzwerken nach den Pitches" loading="lazy">
+        <img src="assets/rp-pitch-glycles.jpeg" width="1000" height="1501" alt="Pitch von glycles" loading="lazy">
+        <img src="assets/rocket-pitches-2026.jpeg" width="1600" height="1068" alt="Gewinner, Jury und ECM-Team" loading="lazy">
+        <img src="assets/rp-timer.jpeg" width="1400" height="935" alt="Pitch-Timer auf drei Minuten" loading="lazy">
+        <img src="assets/rp-interview.jpeg" width="1400" height="935" alt="Interview während des Events" loading="lazy">
       </div>
       <div class="strip-row" data-xdist="-520">
-        <img src="assets/rp-pokal.jpeg" alt="Pokal für den ersten Platz" loading="lazy">
-        <img src="assets/hero-startups.jpeg" alt="Gespräche beim Get-together" loading="lazy">
-        <img src="assets/hero-formate.jpeg" alt="Fragerunde mit der Jury" loading="lazy">
-        <img src="assets/rp-broschuere.jpeg" alt="Broschüre der Rocket Pitches" loading="lazy">
-        <img src="assets/rp-speaker.jpeg" alt="Volles Atrium Maximum" loading="lazy">
-        <img src="assets/hero-ueber-uns.jpeg" alt="Netzwerken nach den Pitches" loading="lazy">
+        <img src="assets/rp-pokal.jpeg" width="1400" height="935" alt="Pokal für den ersten Platz" loading="lazy">
+        <img src="assets/hero-startups.jpeg" width="1920" height="1282" alt="Gespräche beim Get-together" loading="lazy">
+        <img src="assets/hero-formate.jpeg" width="1920" height="1282" alt="Fragerunde mit der Jury" loading="lazy">
+        <img src="assets/rp-broschuere.jpeg" width="1400" height="935" alt="Broschüre der Rocket Pitches" loading="lazy">
+        <img src="assets/rp-speaker.jpeg" width="1400" height="935" alt="Volles Atrium Maximum" loading="lazy">
+        <img src="assets/hero-ueber-uns.jpeg" width="1920" height="1282" alt="Netzwerken nach den Pitches" loading="lazy">
       </div>
     </div>
   </section>
@@ -342,7 +315,7 @@
       <nav style="display:flex;flex-wrap:wrap;gap:28px">
         <a href="ueber-uns.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Über uns</a>
         <a href="formate.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Unsere Formate</a>
-        <a href="startups.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Startups</a>
+        <a href="startups.html" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Für Startups</a>
         <a href="index.html#mitglied-werden" style="font-family:'Poppins',sans-serif;font-size:14px;color:#D9D9D9" style-hover="color:#D8ADF9">Mitglied werden</a>
       </nav>
       <div style="display:flex;gap:14px">
